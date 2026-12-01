@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TensiKu</string>
+    <string name="title_activity_main">TensiKu</string>
+    <string name="package_name">id.tensiku.app</string>
+    <string name="custom_url_scheme">id.tensiku.app</string>
+</resources>

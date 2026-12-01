@@ -1,0 +1,91 @@
+{
+  "notice": "Informasi ini adalah edukasi umum yang diringkas dari NHS dan MedlinePlus, belum ditinjau tenaga kesehatan di Indonesia, dan bukan diagnosis atau pengganti konsultasi dokter/apoteker. Nama obat hanya contoh; petunjuk, efek samping, dan risikonya dapat berbeda menurut obat, bentuk sediaan, dan kondisi Anda. Jangan memulai, menghentikan, atau mengubah dosis berdasarkan informasi ini.",
+  "groups": [
+    {
+      "name": "Antagonis Kalsium (CCB)",
+      "examples": "Contoh: amlodipine, nifedipine, diltiazem",
+      "function": "Menghambat masuknya kalsium ke sel otot pembuluh darah sehingga pembuluh lebih rileks dan melebar. Sebagian obat seperti diltiazem juga memengaruhi denyut jantung.",
+      "commonSideEffects": "Pembengkakan pergelangan kaki, wajah terasa hangat atau kemerahan, sakit kepala, pusing, sembelit, atau berdebar dapat terjadi. Efek tiap obat berbeda.",
+      "howToTake": "Ikuti jadwal pada resep atau etiket. Jangan menghancurkan tablet lepas lambat. Aturan makanan dapat berbeda; NHS memberi peringatan grapefruit untuk amlodipine dan nifedipine, jadi periksa leaflet atau tanyakan apoteker untuk obat Anda.",
+      "whenToSeekHelp": "Konsultasikan jika bengkak atau pusing mengganggu atau menetap, atau jika berdebar. Cari pertolongan segera jika ada sesak napas atau bengkak mendadak pada bibir, lidah, atau wajah.",
+      "sources": [
+        {
+          "label": "NHS - Amlodipine",
+          "url": "https://www.nhs.uk/medicines/amlodipine/"
+        },
+        {
+          "label": "NHS - Nifedipine",
+          "url": "https://www.nhs.uk/medicines/nifedipine/"
+        }
+      ]
+    },
+    {
+      "name": "Penghambat Reseptor Angiotensin II (ARB)",
+      "examples": "Contoh: candesartan, valsartan, telmisartan, irbesartan",
+      "function": "Menghambat kerja angiotensin II pada reseptornya; pembuluh darah menjadi lebih rileks sehingga tekanan darah dapat turun.",
+      "commonSideEffects": "Pusing atau lemas karena tekanan darah turun, sakit kepala, dan kadang kesemutan dapat terjadi. Efek berbeda antar obat.",
+      "howToTake": "Minum sesuai resep pada waktu yang dianjurkan, biasanya pada waktu yang sama setiap hari. Dokter mungkin memantau tekanan darah, fungsi ginjal, dan kalium. Beri tahu dokter jika hamil atau merencanakan kehamilan; jangan mengubah atau menghentikan obat sendiri.",
+      "whenToSeekHelp": "Hubungi dokter bila hamil atau merencanakan kehamilan, mengalami pusing berat atau pingsan, efek samping menetap, atau jumlah urine jauh berkurang. Cari pertolongan segera bila wajah, bibir, atau lidah membengkak atau sulit bernapas.",
+      "sources": [
+        {
+          "label": "NHS - Candesartan",
+          "url": "https://www.nhs.uk/medicines/candesartan/"
+        }
+      ]
+    },
+    {
+      "name": "Penghambat ACE (ACE inhibitor)",
+      "examples": "Contoh: captopril, lisinopril, ramipril",
+      "function": "Menghambat enzim ACE sehingga pembentukan angiotensin II berkurang; pembuluh darah dapat lebih rileks dan tekanan darah turun.",
+      "commonSideEffects": "Batuk kering yang menetap, pusing terutama saat mulai atau setelah perubahan dosis, dan sakit kepala dapat terjadi. Tidak semua orang mengalaminya.",
+      "howToTake": "Ikuti etiket masing-masing obat. Captopril biasanya diminum saat perut kosong (sekitar 1 jam sebelum makan), sedangkan petunjuk ramipril atau lisinopril dapat berbeda. Dokter dapat memantau tekanan darah, fungsi ginjal, dan kalium. Jangan mengubah atau menghentikan dosis sendiri.",
+      "whenToSeekHelp": "Laporkan batuk kering yang menetap atau pusing yang mengganggu. Beri tahu dokter jika hamil atau merencanakan kehamilan. Pembengkakan mendadak pada bibir, wajah, atau lidah, serta sulit menelan atau bernapas memerlukan pertolongan segera.",
+      "sources": [
+        {
+          "label": "MedlinePlus - Captopril",
+          "url": "https://medlineplus.gov/druginfo/meds/a682823.html"
+        },
+        {
+          "label": "NHS - Ramipril",
+          "url": "https://www.nhs.uk/medicines/ramipril/"
+        }
+      ]
+    },
+    {
+      "name": "Diuretik",
+      "examples": "Contoh: hydrochlorothiazide, furosemide, indapamide",
+      "function": "Membantu ginjal membuang natrium dan cairan melalui urine; efeknya dapat mengurangi volume cairan tubuh dan membantu menurunkan tekanan darah.",
+      "commonSideEffects": "Lebih sering buang air kecil, haus atau mulut kering, pusing, sakit kepala, atau kram dan kelemahan dapat terjadi. Beberapa diuretik dapat mengubah kadar elektrolit.",
+      "howToTake": "Minum tepat sesuai resep. Obat seperti indapamide atau furosemide sering dijadwalkan pagi untuk mengurangi gangguan tidur, tetapi waktu dan jumlah dosis berbeda. Jangan mengubah asupan cairan, garam, atau dosis tanpa arahan. Pemeriksaan darah mungkin diperlukan.",
+      "whenToSeekHelp": "Hubungi dokter bila haus berat, urine sangat berkurang atau gelap, pusing terus-menerus, muntah atau diare, atau kram dan kelemahan berat. Detak jantung tidak teratur atau pingsan perlu penilaian segera.",
+      "sources": [
+        {
+          "label": "NHS - Indapamide",
+          "url": "https://www.nhs.uk/medicines/indapamide/"
+        },
+        {
+          "label": "NHS - Furosemide",
+          "url": "https://www.nhs.uk/medicines/furosemide/"
+        }
+      ]
+    },
+    {
+      "name": "Penghambat Beta (Beta-blocker)",
+      "examples": "Contoh: bisoprolol, atenolol, propranolol, metoprolol",
+      "function": "Menghambat sebagian efek adrenalin pada jantung, sehingga denyut jantung dan beban kerja jantung dapat berkurang.",
+      "commonSideEffects": "Lelah atau lemas, pusing, tangan atau kaki dingin atau kesemutan, mual atau diare, atau denyut lebih lambat dapat terjadi. Efek berbeda antar obat.",
+      "howToTake": "Minum sesuai resep pada waktu yang konsisten. Jangan menghentikan obat secara mendadak. Beri tahu dokter jika memiliki asma atau gangguan napas, diabetes, denyut jantung lambat, atau menggunakan obat lain.",
+      "whenToSeekHelp": "Konsultasikan efek samping yang menetap, denyut sangat lambat, pusing berat, atau hampir pingsan. Cari pertolongan segera jika sulit bernapas, nyeri dada berat, atau pingsan.",
+      "sources": [
+        {
+          "label": "NHS - Beta-blockers",
+          "url": "https://www.nhs.uk/medicines/beta-blockers/"
+        },
+        {
+          "label": "NHS - Bisoprolol",
+          "url": "https://www.nhs.uk/medicines/bisoprolol/"
+        }
+      ]
+    }
+  ]
+}

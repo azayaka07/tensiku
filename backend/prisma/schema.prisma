@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String                @id @default(uuid())
+  email        String                @unique
+  passwordHash String
+  name         String
+  birthYear    Int?
+  gender       String?
+  consentedAt  DateTime
+  createdAt    DateTime              @default(now())
+  records      BloodPressureRecord[]
+  medications  Medication[]
+}
+
+model BloodPressureRecord {
+  id                String   @id @default(uuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  measuredAt        DateTime
+  systolic          Int
+  diastolic         Int
+  pulse             Int?
+  note              String?
+  hasSevereSymptoms Boolean  @default(false)
+  category          String
+  createdAt         DateTime @default(now())
+
+  @@index([userId, measuredAt])
+}
+
+model Medication {
+  id        String          @id @default(uuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  strength  String
+  times     String[]
+  active    Boolean         @default(true)
+  createdAt DateTime        @default(now())
+  logs      MedicationLog[]
+}
+
+model MedicationLog {
+  id           String     @id @default(uuid())
+  medicationId String
+  medication   Medication @relation(fields: [medicationId], references: [id], onDelete: Cascade)
+  scheduledAt  DateTime
+  status       String
+  loggedAt     DateTime   @default(now())
+
+  @@unique([medicationId, scheduledAt])
+}

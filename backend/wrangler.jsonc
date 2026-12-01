@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "tensiku-api",
+  "main": "src/worker.ts",
+  "keep_vars": true,
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "alias": {
+    "@nestjs/microservices": "./src/cloudflare-optional-module.ts",
+    "@nestjs/microservices/microservices-module.js": "./src/cloudflare-optional-module.ts",
+    "@nestjs/websockets/socket-module.js": "./src/cloudflare-optional-module.ts"
+  },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "REPLACE_WITH_HYPERDRIVE_ID"
+    }
+  ],
+  "vars": {
+    "CLOUDFLARE_WORKER": "true",
+    "NODE_ENV": "production"
+  }
+}
