@@ -9,7 +9,7 @@
   "scripts": {
     "build": "nest build",
     "deploy": "nest deploy",
-    "worker:dev": "prisma generate && wrangler dev",
+    "worker:dev": "npm run build && wrangler dev",
     "worker:deploy": "prisma generate && wrangler deploy",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",

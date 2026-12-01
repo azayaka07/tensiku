@@ -87,13 +87,13 @@ Sebelum deploy pertama, jalankan migrasi dari folder `backend/` dengan
 npm run db:deploy
 ```
 
-Hubungkan repo ke **Workers Builds** dengan root directory `backend`, biarkan
-Build command kosong, dan atur Deploy command ke `npm run worker:deploy`. Pilih
-Node.js 22 pada build settings. Di pengaturan Worker, tambahkan secrets
-`JWT_ACCESS_SECRET` dan `JWT_REFRESH_SECRET` (masing-masing minimal 32 karakter
-dan berbeda), serta variable `CORS_ORIGINS` berisi origin Pages yang persis,
-misalnya
-`https://nama-aplikasi.pages.dev`.
+Hubungkan repo ke **Workers Builds** dengan root directory `backend`, atur
+Build command ke `npm run build`, dan Deploy command ke
+`npm run worker:deploy`. Build ini mengompilasi entry Worker dengan metadata
+decorator NestJS. Pilih Node.js 22 pada build settings. Di pengaturan Worker,
+tambahkan secrets `JWT_ACCESS_SECRET` dan `JWT_REFRESH_SECRET` (masing-masing
+minimal 32 karakter dan berbeda), serta variable `CORS_ORIGINS` berisi origin
+Pages yang persis, misalnya `https://nama-aplikasi.pages.dev`.
 
 ### Frontend Pages
 
