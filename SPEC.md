@@ -336,7 +336,7 @@ theme: { extend: {
 6. **Info Obat**: kartu golongan pertama terbuka (sky) berisi Fungsi, Efek samping umum, Tips minum, Kapan ke dokter; kartu golongan lain tertutup (butter, mint) dengan panah; catatan bahwa isi final harus diverifikasi.
 7. **Profil**: avatar + nama + e-mail; kartu data dasar; kartu ukuran huruf (segmen Normal/Besar/Sangat besar + contoh tulisan); saklar "Alarm pengingat obat"; tombol garis merah "Hapus akun dan semua data"; tombol ink "Keluar".
 8. **Masuk / Daftar**: logo jantung biru berdenyut + "TensiKu"; segmen Masuk/Daftar; input Nama, E-mail, Kata sandi; checkbox persetujuan data + tautan kebijakan privasi; tombol "Daftar"; disclaimer.
-9. **Tambah Obat**: tombol kembali; input Nama obat dan Kekuatan; pill Frekuensi; pill Jam minum (dengan ×) + "+ Jam"; saklar "Bunyikan alarm"; disclaimer tentang dosis; tombol "Simpan Obat"; menu (Obat aktif).
+9. **Tambah Obat**: tombol kembali; input Nama obat dan Kekuatan (jumlah dengan pilihan satuan mg/ml); pill Frekuensi; pill Jam minum (dengan ×) + "+ Jam"; saklar "Bunyikan alarm"; disclaimer tentang dosis; tombol "Simpan Obat"; menu (Obat aktif).
 
 Catatan: data di desain (128/82, 190/125, Amlodipine, nama, tahun lahir) hanyalah contoh, ambil dari API. Cara membuka Riwayat dan Profil dari Beranda belum digambar: tambahkan ketukan pada kartu tensi terakhir menuju Riwayat dan tombol bulat 52 px di header menuju Profil (keputusan manusia, konfirmasi bila ragu).
 

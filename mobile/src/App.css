@@ -818,12 +818,39 @@
   color: var(--ink);
 }
 
-.button-dashed {
-  min-height: 56px;
+.button-add-medication {
+  min-height: 64px;
   margin: 16px 0 10px;
-  border: 2px dashed var(--dashed);
-  background: transparent;
+  gap: 12px;
+  border: 1px solid #e5d7ee;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fff 0%, #f8f0fc 100%);
   color: var(--ink);
+  box-shadow: 0 5px 16px rgba(80, 46, 99, 0.08);
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.button-add-medication:hover {
+  transform: translateY(-1px);
+  border-color: #d3b3e3;
+  box-shadow: 0 8px 20px rgba(80, 46, 99, 0.12);
+}
+
+.button-add-medication:active {
+  transform: scale(0.98);
+}
+
+.add-medication-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1;
 }
 
 .tips-card {
@@ -1091,6 +1118,51 @@
 }
 
 .medication-form input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+}
+
+.strength-input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.strength-input-group input {
+  min-width: 0;
+  flex: 1;
+}
+
+.strength-unit-switch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 4px;
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.strength-unit-switch button {
+  min-width: 46px;
+  min-height: 48px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.strength-unit-switch button.unit-selected {
+  background: var(--ink);
+  color: #fff;
+}
+
+.strength-unit-switch button:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
@@ -1583,24 +1655,67 @@
   gap: 12px;
   min-height: 142px;
   margin-bottom: 15px;
+  padding: 20px;
+  border: 1px solid rgba(112, 81, 30, 0.08);
+  background: linear-gradient(135deg, #fff2d8 0%, #ffe6bd 100%);
+  box-shadow: 0 10px 24px rgba(112, 81, 30, 0.08);
+}
+
+.adherence-content {
+  min-width: 0;
+}
+
+.adherence-period {
+  display: inline-flex;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.58);
+  color: var(--butter-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 .adherence-card h2 {
-  margin: 6px 0;
+  margin: 10px 0 5px;
   color: var(--ink);
-  font-size: 30px;
+  font-size: 20px;
+  line-height: 1.2;
 }
 
 .adherence-card p {
+  max-width: 220px;
   margin: 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
 .adherence-card .progress-ring {
-  width: 68px;
-  height: 68px;
-  flex-basis: 68px;
+  width: 84px;
+  height: 84px;
+  flex-basis: 84px;
+}
+
+.adherence-card .ring-track,
+.adherence-card .ring-value {
+  stroke-width: 7;
+}
+
+.adherence-card .ring-track {
+  stroke: rgba(255, 255, 255, 0.8);
+}
+
+.adherence-card .ring-value {
+  stroke: var(--primary);
+}
+
+.adherence-card .ring-label {
+  fill: var(--butter-ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
 }
 
 .medication-list {
@@ -1610,42 +1725,86 @@
 }
 
 .medication-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #eee7f3;
   background: var(--surface);
+  box-shadow: 0 8px 24px rgba(49, 35, 61, 0.06);
 }
 
 .medication-next {
-  border: 2px solid var(--primary);
+  border-color: #dec7eb;
+  box-shadow: 0 10px 28px rgba(112, 62, 137, 0.1);
+}
+
+.medication-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.medication-title {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
 }
 
 .medication-time {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 16px;
+  gap: 9px;
+  color: var(--ink);
+  font-size: 17px;
   font-weight: 700;
 }
 
-.medication-card h2 {
-  margin: 10px 0 2px;
+.medication-time svg {
+  width: 21px;
+  height: 21px;
+  color: var(--primary);
+}
+
+.medication-title h2 {
+  margin: 0;
   font-size: 21px;
 }
 
-.medication-card p {
-  margin: 0;
+.medication-strength {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #f5f1f8;
   color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .medication-edit {
-  display: inline-flex;
-  align-items: center;
-  padding: 0;
-  font-size: 15px;
+  flex: 0 0 auto;
+  padding: 8px 11px;
+  border: 1px solid #eadcf1;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: #8540aa;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.schedule-entry {
+  padding: 12px;
+  border: 1px solid #f0eaf4;
+  border-radius: 19px;
+  background: #fcfaff;
 }
 
 .medication-delete {
   display: block;
-  margin-top: 4px;
+  align-self: flex-start;
+  margin-top: 0;
   padding: 0;
   color: var(--danger-ink);
   font-size: 14px;
@@ -1653,24 +1812,30 @@
 
 .medication-actions {
   display: flex;
-  gap: 10px;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 .button-small {
-  min-height: 48px;
+  min-height: 44px;
   flex: 1;
   padding: 7px 10px;
-  border: 0;
-  border-radius: 24px;
-  font-size: 15px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .button-small.button-dark {
-  background: var(--ink);
+  background: var(--primary);
   color: #fff;
+}
+
+.button-small.button-outline {
+  border-color: #e6deeb;
+  background: #fff;
+  color: var(--muted);
 }
 
 .inline-feedback {

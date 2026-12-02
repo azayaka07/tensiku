@@ -810,12 +810,13 @@ function Icon({ name }: { name: 'bell' | 'clock' | 'arrow' }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 }
 
-function ProgressRing({ percent }: { percent: number }) {
-  const normalized = Math.min(100, Math.max(0, percent))
+function ProgressRing({ percent }: { percent: number | null }) {
+  const normalized = Math.min(100, Math.max(0, percent ?? 0))
   return (
-    <svg className="progress-ring" viewBox="0 0 64 64" aria-label={`${Math.round(normalized)} persen`} role="img">
+    <svg className="progress-ring" viewBox="0 0 64 64" aria-label={percent === null ? 'Data kepatuhan belum tersedia' : `Kepatuhan ${Math.round(normalized)} persen`} role="img">
       <circle className="ring-track" cx="32" cy="32" r="26" />
       <circle className="ring-value" cx="32" cy="32" r="26" strokeDasharray="163.4" strokeDashoffset={163.4 * (1 - normalized / 100)} />
+      <text className="ring-label" x="32" y="33">{percent === null ? '—' : `${Math.round(normalized)}%`}</text>
     </svg>
   )
 }
@@ -1153,12 +1154,16 @@ function MedicationScreen({ authenticated, medications, adherence, onLogin, onAd
       ) : (
         <>
           <section className="adherence-card card butter-card">
-            <div>
-              <span>Kepatuhan · 7 hari</span>
-              <h2>{adherence === null ? 'Belum ada data' : `${Math.round(adherence)}%`}</h2>
-              <p>{adherence === null ? 'Ringkasan akan muncul setelah tersedia.' : 'Ringkasan berdasarkan catatan Anda.'}</p>
+            <div className="adherence-content">
+              <span className="adherence-period">RINGKASAN 7 HARI</span>
+              <h2>Kepatuhan obat</h2>
+              <p>{adherence === null
+                ? 'Data akan muncul setelah tersedia.'
+                : adherence === 0
+                  ? 'Belum ada dosis tercatat diminum.'
+                  : 'Berdasarkan catatan minum obat Anda.'}</p>
             </div>
-            <ProgressRing percent={adherence ?? 0} />
+            <ProgressRing percent={adherence} />
           </section>
           {feedback && <p className="inline-feedback" role="status">{feedback}</p>}
           {medications.length ? (
@@ -1167,12 +1172,16 @@ function MedicationScreen({ authenticated, medications, adherence, onLogin, onAd
                 const times = medication.times ?? medication.schedule ?? []
                 return (
                   <article className={`medication-card card ${index === 0 ? 'medication-next' : ''}`} key={medication.id ?? `${medication.name ?? 'obat'}-${index}`}>
-                    <h2>{medication.name || 'Nama obat tidak tersedia'}</h2>
-                    {medication.strength && <p>{medication.strength}</p>}
-                    <button type="button" className="text-link medication-edit" onClick={() => onEdit(medication)}>Ubah jadwal</button>
+                    <div className="medication-heading">
+                      <div className="medication-title">
+                        <h2>{medication.name || 'Nama obat tidak tersedia'}</h2>
+                        {medication.strength && <span className="medication-strength">{medication.strength}</span>}
+                      </div>
+                      <button type="button" className="text-link medication-edit" onClick={() => onEdit(medication)}>Ubah jadwal</button>
+                    </div>
                     {times.length ? times.map((time, timeIndex) => (
                       <div className="schedule-entry" key={`${time}-${timeIndex}`}>
-                        <div className="medication-time"><Icon name="clock" />{timeFrom(time)}</div>
+                        <div className="medication-time"><Icon name="clock" /><span>{timeFrom(time)}</span></div>
                         <div className="medication-actions">
                           <button type="button" className="button-small button-dark" disabled={busyId === `${medication.id}-${timeIndex}`} onClick={() => void logMedication(medication, 'taken', timeIndex)}>Sudah minum</button>
                           <button type="button" className="button-small button-outline" disabled={busyId === `${medication.id}-${timeIndex}`} onClick={() => void logMedication(medication, 'missed', timeIndex)}>Terlewat</button>
@@ -1194,7 +1203,10 @@ function MedicationScreen({ authenticated, medications, adherence, onLogin, onAd
           ) : (
             <EmptyState title="Belum ada jadwal obat" text="Tambahkan jadwal yang telah ditetapkan untuk Anda." action="Tambah obat" onAction={onAdd} />
           )}
-          <button type="button" className="button button-dashed" onClick={onAdd}>+ Tambah obat</button>
+          <button type="button" className="button button-add-medication" onClick={onAdd}>
+            <span className="add-medication-icon" aria-hidden="true">+</span>
+            <span>Tambah obat</span>
+          </button>
           <p className="disclaimer">Angka dan nama obat hanya contoh tampilan, bukan anjuran terapi. Jangan mengubah dosis tanpa arahan dokter atau apoteker.</p>
         </>
       )}
@@ -1204,7 +1216,12 @@ function MedicationScreen({ authenticated, medications, adherence, onLogin, onAd
 
 function AddMedicationScreen({ medication, onBack, onSaved }: { medication: Medication | null; onBack: () => void; onSaved: () => void }) {
   const [name, setName] = useState(medication?.name ?? '')
-  const [strength, setStrength] = useState(medication?.strength ?? '')
+  const savedStrength = medication?.strength ?? ''
+  const strengthParts = savedStrength.match(/^(.*?)\s*(mg|ml)$/i)
+  const initialStrengthValue = strengthParts ? strengthParts[1].trim() : savedStrength
+  const initialStrengthUnit = strengthParts?.[2].toLowerCase() === 'ml' ? 'ml' : 'mg'
+  const [strength, setStrength] = useState(initialStrengthValue)
+  const [strengthUnit, setStrengthUnit] = useState<'mg' | 'ml'>(initialStrengthUnit)
   const [frequency, setFrequency] = useState(`${medication?.times?.length ?? 1} kali sehari`)
   const [times, setTimes] = useState(medication?.times?.length ? medication.times : ['08:00'])
   const [busy, setBusy] = useState(false)
@@ -1215,9 +1232,12 @@ function AddMedicationScreen({ medication, onBack, onSaved }: { medication: Medi
     setBusy(true)
     setMessage('')
     try {
+    const strengthValue = strength.trim()
       const payload = {
         name: name.trim(),
-        strength: strength.trim(),
+      strength: strengthValue === initialStrengthValue && strengthUnit === initialStrengthUnit
+        ? savedStrength
+        : `${strengthValue} ${strengthUnit}`,
         times,
         ...(medication?.id ? { active: true } : {}),
       }
@@ -1237,7 +1257,16 @@ function AddMedicationScreen({ medication, onBack, onSaved }: { medication: Medi
       <PageHeader title={medication ? 'Ubah jadwal obat' : 'Tambah obat'} onBack={onBack} />
       <form className="form-stack medication-form" onSubmit={(event) => void submit(event)}>
         <label className="field-label">Nama obat<input required value={name} onChange={(event) => setName(event.target.value)} placeholder="Sesuai resep atau arahan tenaga kesehatan" /></label>
-        <label className="field-label">Kekuatan<input required value={strength} onChange={(event) => setStrength(event.target.value)} placeholder="Isi sesuai informasi pada kemasan/resep" /></label>
+        <label className="field-label">Kekuatan
+          <span className="strength-input-group">
+            <input required inputMode="decimal" value={strength} onChange={(event) => setStrength(event.target.value)} placeholder="Contoh: 5" />
+            <span className="strength-unit-switch" role="group" aria-label="Satuan kekuatan obat">
+              {(['mg', 'ml'] as const).map((unit) => (
+                <button type="button" key={unit} className={strengthUnit === unit ? 'unit-selected' : ''} aria-pressed={strengthUnit === unit} onClick={() => setStrengthUnit(unit)}>{unit}</button>
+              ))}
+            </span>
+          </span>
+        </label>
         <fieldset className="choice-field">
           <legend>Frekuensi</legend>
           <div className="choice-pills">
