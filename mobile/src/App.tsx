@@ -182,7 +182,6 @@ function App() {
   const [success, setSuccess] = useState('')
   const [dangerRecord, setDangerRecord] = useState<BloodPressureRecord | null>(null)
   const [editingMedication, setEditingMedication] = useState<Medication | null>(null)
-  const [fontScale, setFontScale] = useState('normal')
   const [privacyOpen, setPrivacyOpen] = useState(false)
 
   const loadHome = useCallback(async () => {
@@ -436,7 +435,7 @@ function App() {
   const todayTaken = todayItems.filter((item) => item.taken === true || (typeof item.status === 'string' && item.status.toUpperCase() === 'TAKEN')).length
 
   return (
-    <div className={`app-shell font-${fontScale}`}>
+    <div className="app-shell">
       <main className={`mobile-page${authReady && !authenticated ? ' auth-page' : ''}`}>
         {!authReady && <div className="boot-status" role="status">Memuat sesi aman…</div>}
         <div key={screen} className="screen-transition">
@@ -513,8 +512,6 @@ function App() {
               authenticated={authenticated}
               onLogin={() => setScreen('auth')}
               onLogout={logout}
-              onFontScale={setFontScale}
-              fontScale={fontScale}
               remindersEnabled={remindersEnabled}
               canUseReminders={Capacitor.getPlatform() === 'android'}
               onReminderToggle={(enabled) => void toggleReminders(enabled)}
@@ -816,7 +813,7 @@ function ProgressRing({ percent }: { percent: number | null }) {
     <svg className="progress-ring" viewBox="0 0 64 64" aria-label={percent === null ? 'Data kepatuhan belum tersedia' : `Kepatuhan ${Math.round(normalized)} persen`} role="img">
       <circle className="ring-track" cx="32" cy="32" r="26" />
       <circle className="ring-value" cx="32" cy="32" r="26" strokeDasharray="163.4" strokeDashoffset={163.4 * (1 - normalized / 100)} />
-      <text className="ring-label" x="32" y="33">{percent === null ? '—' : `${Math.round(normalized)}%`}</text>
+      <text className="ring-label" x="32" y="33" transform="rotate(90 32 33)">{percent === null ? '—' : `${Math.round(normalized)}%`}</text>
     </svg>
   )
 }
@@ -1485,33 +1482,36 @@ function EducationScreen({ medications, onOpenMeds }: { medications: Medication[
       {tab === 'groups' ? (
         <section id="education-groups-panel" className="education-content" role="tabpanel">
           {groups.length ? (
-            <div className="info-list">
-              {groups.map((group, index) => (
-                <section className="info-card card" key={`${group.name}-${index}`}>
-                  <button type="button" className="info-toggle" aria-expanded={expanded === index} onClick={() => setExpanded(expanded === index ? -1 : index)}>
-                    <div className="info-toggle-copy">
-                      <strong>{group.name}</strong>
-                      <small>{group.examples}</small>
-                    </div>
-                    <span aria-hidden="true">{expanded === index ? '−' : '+'}</span>
-                  </button>
-                  {expanded === index && (
-                    <div className="info-fields">
-                      <InfoField title="Cara kerja obat" value={group.function} />
-                      <InfoField title="Efek samping umum" value={group.commonSideEffects} />
-                      <InfoField title="Tips konsumsi tepat" value={group.howToTake} />
-                      <InfoField title="Kapan perlu konsultasi ke dokter" value={group.whenToSeekHelp} />
-                      <div className="info-source">
-                        <strong>Sumber:</strong>
-                        {group.sources.map((source) => (
-                          <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.label}</a>
-                        ))}
+            <>
+              <p className="education-groups-hint">Pilih golongan untuk melihat fungsi, efek samping, dan tips penggunaannya.</p>
+              <div className="info-list">
+                {groups.map((group, index) => (
+                  <section className="info-card card" key={`${group.name}-${index}`}>
+                    <button type="button" className="info-toggle" aria-expanded={expanded === index} onClick={() => setExpanded(expanded === index ? -1 : index)}>
+                      <div className="info-toggle-copy">
+                        <strong>{group.name}</strong>
+                        <small>{group.examples}</small>
                       </div>
-                    </div>
-                  )}
-                </section>
-              ))}
-            </div>
+                      <span className="info-toggle-indicator" aria-hidden="true">{expanded === index ? '−' : '+'}</span>
+                    </button>
+                    {expanded === index && (
+                      <div className="info-fields">
+                        <InfoField title="Cara kerja obat" value={group.function} />
+                        <InfoField title="Efek samping umum" value={group.commonSideEffects} />
+                        <InfoField title="Tips konsumsi tepat" value={group.howToTake} />
+                        <InfoField title="Kapan perlu konsultasi ke dokter" value={group.whenToSeekHelp} />
+                        <div className="info-source">
+                          <strong>Sumber:</strong>
+                          {group.sources.map((source) => (
+                            <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.label}</a>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </section>
+                ))}
+              </div>
+            </>
           ) : (
             <section className="education-empty card">
               <span className="education-empty-icon" aria-hidden="true">＋</span>
@@ -1587,13 +1587,11 @@ function InfoField({ title, value }: { title: string; value: string }) {
   return <div><h3>{title}</h3><p>{value}</p></div>
 }
 
-function ProfileScreen({ profile, authenticated, onLogin, onLogout, onFontScale, fontScale, remindersEnabled, canUseReminders, onReminderToggle, currentYear, onProfileChange, onDelete }: {
+function ProfileScreen({ profile, authenticated, onLogin, onLogout, remindersEnabled, canUseReminders, onReminderToggle, currentYear, onProfileChange, onDelete }: {
   profile: UserProfile | null
   authenticated: boolean
   onLogin: () => void
   onLogout: () => void | Promise<void>
-  onFontScale: (value: string) => void
-  fontScale: string
   remindersEnabled: boolean
   canUseReminders: boolean
   onReminderToggle: (enabled: boolean) => void
@@ -1650,13 +1648,6 @@ function ProfileScreen({ profile, authenticated, onLogin, onLogout, onFontScale,
             <button className="button button-dark" disabled={saving}>{saving ? 'Menyimpan…' : 'Simpan profil'}</button>
             {message && <p role="status" className="inline-feedback">{message}</p>}
           </form>
-          <section className="card preference-card">
-            <h2>Ukuran huruf</h2>
-            <div className="segmented font-segment" role="group" aria-label="Ukuran huruf">
-              {([['normal', 'Normal'], ['large', 'Besar'], ['larger', 'Sangat besar']] as const).map(([value, label]) => <button type="button" key={value} className={fontScale === value ? 'segment-selected' : ''} aria-pressed={fontScale === value} onClick={() => onFontScale(value)}>{label}</button>)}
-            </div>
-            <p className="font-preview">Contoh tulisan TensiKu</p>
-          </section>
           <section className="card preference-card">
             <h2>Pengingat obat</h2>
             <label className="alarm-toggle">

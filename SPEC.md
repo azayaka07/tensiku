@@ -334,7 +334,7 @@ theme: { extend: {
 4. **Peringatan Bahaya**: latar `#FDECEC`, **tanpa menu bawah**; ikon peringatan merah dengan gelombang berdenyut, angka tensi, chip "Bahaya"; kartu putih berbingkai merah "Segera ke IGD" + gejala yang dicatat; tombol merah "Hubungi 112"; tombol garis "Cari IGD terdekat"; tautan "Kembali ke Beranda"; disclaimer.
 5. **Riwayat Tensi**: tombol kembali + judul; kontrol segmen 7 hari / 30 hari / 3 bulan; kartu putih grafik garis (Sistolik biru, Diastolik hijau, garis putus-putus batas 140, titik muncul setelah garis tergambar); dua kartu rata-rata (mint) dan tertinggi (sky); daftar riwayat dengan chip kategori.
 6. **Info Obat**: kartu golongan pertama terbuka (sky) berisi Fungsi, Efek samping umum, Tips minum, Kapan ke dokter; kartu golongan lain tertutup (butter, mint) dengan panah; catatan bahwa isi final harus diverifikasi.
-7. **Profil**: avatar + nama + e-mail; kartu data dasar; kartu ukuran huruf (segmen Normal/Besar/Sangat besar + contoh tulisan); saklar "Alarm pengingat obat"; tombol garis merah "Hapus akun dan semua data"; tombol ink "Keluar".
+7. **Profil**: avatar + nama + e-mail; kartu data dasar; saklar "Alarm pengingat obat"; tombol garis merah "Hapus akun dan semua data"; tombol ink "Keluar".
 8. **Masuk / Daftar**: logo jantung biru berdenyut + "TensiKu"; segmen Masuk/Daftar; input Nama, E-mail, Kata sandi; checkbox persetujuan data + tautan kebijakan privasi; tombol "Daftar"; disclaimer.
 9. **Tambah Obat**: tombol kembali; input Nama obat dan Kekuatan (jumlah dengan pilihan satuan mg/ml); pill Frekuensi; pill Jam minum (dengan ×) + "+ Jam"; saklar "Bunyikan alarm"; disclaimer tentang dosis; tombol "Simpan Obat"; menu (Obat aktif).
 

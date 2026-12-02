@@ -24,14 +24,6 @@
   background: var(--bg);
 }
 
-.app-shell.font-large {
-  font-size: 19px;
-}
-
-.app-shell.font-larger {
-  font-size: 21px;
-}
-
 .mobile-page {
   width: min(100%, 430px);
   min-height: 100vh;
@@ -2242,6 +2234,13 @@
   box-shadow: 0 2px 6px rgba(17, 24, 39, 0.08);
 }
 
+.education-groups-hint {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
 .education-content {
   margin-bottom: 18px;
   animation: education-panel-in 280ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
@@ -2325,14 +2324,29 @@
 
 .info-toggle-copy small {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
-.info-toggle span {
+.info-toggle-indicator {
+  display: grid;
+  width: 36px;
+  height: 36px;
   flex: 0 0 auto;
-  font-size: 25px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 22px;
+  font-weight: 500;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.info-toggle[aria-expanded="true"] .info-toggle-indicator {
+  background: var(--primary);
+  color: #fff;
+  transform: rotate(180deg);
 }
 
 .info-fields {
@@ -2540,14 +2554,6 @@
 
 .profile-form .button {
   margin-top: 2px;
-}
-
-.font-segment button {
-  font-size: 14px;
-}
-
-.font-preview {
-  margin-top: 14px !important;
 }
 
 .button-danger-outline {
@@ -3010,7 +3016,7 @@
   background: rgba(231, 227, 237, 0.88);
 }
 
-.segmented button.segment-selected {
+.segmented:not(.education-tabs) button.segment-selected {
   background: #26232b;
   box-shadow: 0 3px 9px rgba(38, 35, 43, 0.15);
 }
