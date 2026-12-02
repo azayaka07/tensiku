@@ -1,5 +1,15 @@
 apply plugin: 'com.android.application'
 
+def releaseSigning = [
+    storeFile: System.getenv('ANDROID_KEYSTORE_PATH'),
+    storePassword: System.getenv('ANDROID_KEYSTORE_PASSWORD'),
+    keyAlias: System.getenv('ANDROID_KEY_ALIAS'),
+    keyPassword: System.getenv('ANDROID_KEY_PASSWORD')
+]
+def releaseSigningConfigured = releaseSigning.values().every {
+    it != null && !it.trim().isEmpty()
+}
+
 android {
     namespace = "id.tensiku.app"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -16,9 +26,22 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    if (releaseSigningConfigured) {
+        signingConfigs {
+            release {
+                storeFile rootProject.file(releaseSigning.storeFile)
+                storePassword releaseSigning.storePassword
+                keyAlias releaseSigning.keyAlias
+                keyPassword releaseSigning.keyPassword
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false
+            if (releaseSigningConfigured) {
+                signingConfig signingConfigs.release
+            }
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
@@ -43,6 +66,31 @@ dependencies {
 }
 
 apply from: 'capacitor.build.gradle'
+
+def validateReleaseConfig = tasks.register('validateReleaseConfig') {
+    doLast {
+        if (!releaseSigningConfigured) {
+            throw new GradleException(
+                'Set ANDROID_KEYSTORE_PATH, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, and ANDROID_KEY_PASSWORD to build a signed release.'
+            )
+        }
+
+        if (!rootProject.file(releaseSigning.storeFile).isFile()) {
+            throw new GradleException('ANDROID_KEYSTORE_PATH does not point to an existing keystore file.')
+        }
+
+        def apiBaseUrl = System.getenv('VITE_API_BASE_URL')
+        if (apiBaseUrl == null || !apiBaseUrl.trim().toLowerCase().startsWith('https://')) {
+            throw new GradleException('Set VITE_API_BASE_URL to the HTTPS origin of the production API before building a release.')
+        }
+    }
+}
+
+tasks.configureEach { task ->
+    if (task.name == 'bundleRelease' || task.name == 'assembleRelease') {
+        task.dependsOn(validateReleaseConfig)
+    }
+}
 
 try {
     def servicesJSON = file('google-services.json')
