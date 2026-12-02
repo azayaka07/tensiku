@@ -1,22 +1,22 @@
 :root {
-  --bg: #f2f2f0;
-  --ink: #111111;
-  --muted: #4b5057;
+  --bg: #f8f5ff;
+  --ink: #24212b;
+  --muted: #6d6877;
   --surface: #ffffff;
-  --mint: #cde9b8;
-  --mint-ink: #2f4a22;
-  --sky: #bfe3f0;
-  --sky-ink: #1f4a5a;
-  --butter: #f9eba3;
-  --butter-ink: #5a4500;
-  --primary: #1d4ed8;
-  --primary-soft: #dce6ff;
-  --green-line: #15803d;
+  --mint: #c9f0e7;
+  --mint-ink: #285d53;
+  --sky: #e2d9fb;
+  --sky-ink: #51416f;
+  --butter: #ffe8c2;
+  --butter-ink: #70511e;
+  --primary: #a64ed4;
+  --primary-soft: #f1e3fa;
+  --green-line: #56a88c;
   --danger: #c62828;
   --danger-ink: #8a1c1c;
   --danger-bg: #fdecec;
-  --segmented: #e4e4e0;
-  --dashed: #6b7077;
+  --segmented: #eeebf2;
+  --dashed: #817a8b;
 }
 
 .app-shell {
@@ -2668,5 +2668,230 @@
     animation: none !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+.app-shell {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(226, 209, 255, 0.9), transparent 36%),
+    radial-gradient(ellipse at 92% 40%, rgba(255, 218, 234, 0.78), transparent 38%),
+    radial-gradient(ellipse at 36% 100%, rgba(213, 230, 255, 0.8), transparent 42%),
+    linear-gradient(145deg, #f8f6ff 0%, #fff9fc 52%, #f5f7ff 100%);
+  background-attachment: fixed;
+}
+
+.mobile-page {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.34));
+}
+
+.home-header {
+  border-color: rgba(136, 107, 171, 0.12);
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.94), rgba(241, 232, 255, 0.9) 58%, rgba(255, 237, 247, 0.9));
+  box-shadow: 0 12px 30px rgba(89, 64, 125, 0.08);
+}
+
+.home-header .profile-button {
+  border-color: rgba(166, 78, 212, 0.14);
+  background: #f2e4fb;
+  color: #9345bf;
+  box-shadow: 0 5px 15px rgba(137, 79, 173, 0.14);
+}
+
+.bp-card {
+  border-color: rgba(129, 106, 157, 0.12);
+  box-shadow: 0 12px 30px rgba(78, 56, 103, 0.08);
+}
+
+.bp-card-normal {
+  border-left-color: var(--green-line);
+  background: linear-gradient(125deg, #fff 46%, #effaf5 100%);
+}
+
+.bp-card-high {
+  background: linear-gradient(125deg, #fff 46%, #fff7e8 100%);
+}
+
+.bp-card-danger {
+  background: linear-gradient(125deg, #fff 46%, #fff0f2 100%);
+}
+
+.bp-heading-icon {
+  background: #f0e5fb;
+  color: #994bc2;
+}
+
+.bp-action-primary {
+  background: linear-gradient(135deg, #a64ed4, #8b5fe0);
+}
+
+.bp-action-secondary {
+  border-color: rgba(118, 101, 140, 0.16);
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.category-normal {
+  background: #d8f2e8;
+  color: #285d53;
+}
+
+.medication-summary,
+.tips-card,
+.history-link,
+.medication-card,
+.chart-card,
+.history-row,
+.profile-identity,
+.profile-form,
+.preference-card,
+.info-card {
+  border-color: rgba(129, 106, 157, 0.12);
+  box-shadow: 0 10px 26px rgba(78, 56, 103, 0.065);
+}
+
+.medication-summary {
+  background: linear-gradient(140deg, #fff 42%, #f7efff 100%);
+}
+
+.dashboard-shortcut {
+  border-color: rgba(129, 106, 157, 0.1);
+  box-shadow: 0 7px 18px rgba(78, 56, 103, 0.055);
+}
+
+.dashboard-shortcut:nth-child(4n + 1) {
+  background: linear-gradient(145deg, #fff 15%, #f1e8ff 100%);
+}
+
+.dashboard-shortcut:nth-child(4n + 2) {
+  background: linear-gradient(145deg, #fff 15%, #e5f7f2 100%);
+}
+
+.dashboard-shortcut:nth-child(4n + 3) {
+  background: linear-gradient(145deg, #fff 15%, #fff0e3 100%);
+}
+
+.dashboard-shortcut:nth-child(4n + 4) {
+  background: linear-gradient(145deg, #fff 15%, #fff6d8 100%);
+}
+
+.shortcut-icon-chart,
+.shortcut-icon-profile {
+  background: #eadcf9;
+  color: #8744b2;
+}
+
+.shortcut-icon-meds {
+  background: #ffe8cc;
+  color: #a76121;
+}
+
+.shortcut-icon-education {
+  background: #d9f1e9;
+  color: #327c6c;
+}
+
+.dashboard-note {
+  border-color: rgba(129, 106, 157, 0.1);
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.dashboard-note-icon {
+  background: #eee2f9;
+  color: #71418e;
+}
+
+.button-primary {
+  background: linear-gradient(110deg, #a64ed4, #8e5fe0);
+  box-shadow: 0 8px 18px rgba(151, 76, 195, 0.2);
+}
+
+.button-primary:active {
+  box-shadow: 0 3px 9px rgba(151, 76, 195, 0.18);
+}
+
+.button-outline {
+  border-color: rgba(50, 45, 59, 0.24);
+}
+
+.text-link,
+.inline-link,
+.dashboard-text-link,
+.history-link-arrow {
+  color: #9146bd;
+}
+
+.history-link-icon {
+  background: #efe3fa;
+  color: #9146bd;
+}
+
+.bottom-nav {
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 30px rgba(69, 49, 91, 0.15);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.nav-item.nav-active {
+  background: linear-gradient(135deg, #b55bd8, #9260e2);
+  box-shadow: 0 5px 14px rgba(151, 76, 195, 0.24);
+}
+
+.brand-heart {
+  color: #a64ed4;
+}
+
+.segmented {
+  background: rgba(231, 227, 237, 0.88);
+}
+
+.segmented button.segment-selected {
+  background: #26232b;
+  box-shadow: 0 3px 9px rgba(38, 35, 43, 0.15);
+}
+
+.remember-option {
+  border-color: rgba(129, 106, 157, 0.12);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 6px 16px rgba(78, 56, 103, 0.045);
+}
+
+.field-label input,
+.time-entry input,
+.input-with-suffix input,
+.symptom-notes textarea {
+  border: 1px solid rgba(129, 106, 157, 0.1);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 5px 16px rgba(78, 56, 103, 0.045);
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+  background: #f2e5fb;
+  color: #8744b2;
+}
+
+.symptom-notes {
+  border-left-color: var(--primary);
+  background: #f3eafb;
+}
+
+.symptom-notes textarea:focus-visible,
+.medication-form input:focus-visible {
+  outline-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(166, 78, 212, 0.14);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline-color: var(--primary);
+}
+
+@media (min-width: 520px) {
+  .mobile-page {
+    border-right: 1px solid rgba(255, 255, 255, 0.55);
+    border-left: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 45px rgba(85, 62, 111, 0.08);
   }
 }
