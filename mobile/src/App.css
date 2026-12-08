@@ -1,22 +1,22 @@
 :root {
-  --bg: #f8f5ff;
-  --ink: #24212b;
-  --muted: #6d6877;
+  --bg: #f5f2ed;
+  --ink: #302b34;
+  --muted: #625c65;
   --surface: #ffffff;
-  --mint: #c9f0e7;
-  --mint-ink: #285d53;
-  --sky: #e2d9fb;
-  --sky-ink: #51416f;
-  --butter: #ffe8c2;
-  --butter-ink: #70511e;
-  --primary: #a64ed4;
-  --primary-soft: #f1e3fa;
-  --green-line: #56a88c;
-  --danger: #c62828;
-  --danger-ink: #8a1c1c;
-  --danger-bg: #fdecec;
-  --segmented: #eeebf2;
-  --dashed: #817a8b;
+  --mint: #e7f0e9;
+  --mint-ink: #315f4c;
+  --sky: #eee5f2;
+  --sky-ink: #603a73;
+  --butter: #f5ecd9;
+  --butter-ink: #6b4a1f;
+  --primary: #75498b;
+  --primary-soft: #eee5f2;
+  --green-line: #527e63;
+  --danger: #b64343;
+  --danger-ink: #7f2528;
+  --danger-bg: #f8e8e5;
+  --segmented: #ece7ed;
+  --dashed: #8d828f;
 }
 
 .app-shell {
@@ -165,7 +165,7 @@
 }
 
 .card {
-  border-radius: 28px;
+  border-radius: 20px;
   padding: 18px;
 }
 
@@ -1970,6 +1970,10 @@
   gap: 10px;
 }
 
+.treatment-form-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .treatment-bp-fields {
   margin: 0;
   padding: 12px;
@@ -3653,4 +3657,460 @@ input:focus-visible {
     border-left: 1px solid rgba(255, 255, 255, 0.55);
     box-shadow: 0 0 45px rgba(85, 62, 111, 0.08);
   }
+}
+
+/* Warm neutral surfaces keep health data calm; purple marks key actions. */
+.app-shell {
+  background: var(--bg);
+}
+
+.mobile-page {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mobile-page:not(.auth-page) {
+  padding-top: 28px;
+  padding-bottom: 126px;
+}
+
+.mobile-page:not(.auth-page) .card {
+  border: 1px solid #d8d1d9;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+.mobile-page:not(.auth-page) .home-header {
+  margin-bottom: 20px;
+  padding: 2px 2px 16px;
+  border: 0;
+  border-bottom: 1px solid #d8d1d9;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mobile-page:not(.auth-page) .home-header .profile-button {
+  border: 1px solid #8d828f;
+  background: var(--primary-soft);
+  color: var(--primary);
+  box-shadow: none;
+}
+
+.mobile-page:not(.auth-page) .date-label {
+  color: var(--muted);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.mobile-page:not(.auth-page) .date-label::before {
+  display: none;
+}
+
+.mobile-page:not(.auth-page) .bp-card {
+  margin-bottom: 18px;
+  border: 1px solid #d8d1d9;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 5px 16px rgba(48, 43, 52, 0.07);
+}
+
+.mobile-page:not(.auth-page) .bp-card-normal {
+  border-color: #9aaa9d;
+  border-left: 1px solid #9aaa9d;
+  background: #edf3ee;
+}
+
+.mobile-page:not(.auth-page) .bp-card-high {
+  border-color: #b7a982;
+  border-left: 1px solid #b7a982;
+  background: #f7f0df;
+}
+
+.mobile-page:not(.auth-page) .bp-card-danger {
+  border-color: #c58f8c;
+  border-left: 1px solid #c58f8c;
+  background: var(--danger-bg);
+}
+
+.mobile-page:not(.auth-page) .bp-heading-icon,
+.mobile-page:not(.auth-page) .shortcut-icon,
+.mobile-page:not(.auth-page) .dashboard-note-icon {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.mobile-page:not(.auth-page) .bp-range-marker {
+  border-color: var(--ink);
+}
+
+.mobile-page:not(.auth-page) .bp-action-primary,
+.mobile-page:not(.auth-page) .button-primary,
+.mobile-page:not(.auth-page) .button-small.button-dark {
+  background: var(--primary);
+  box-shadow: none;
+}
+
+.mobile-page:not(.auth-page) .bp-action-primary:hover,
+.mobile-page:not(.auth-page) .button-primary:hover,
+.mobile-page:not(.auth-page) .button-small.button-dark:hover {
+  background: #603a73;
+}
+
+.mobile-page:not(.auth-page) .bp-action-secondary {
+  border-color: #8d828f;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.mobile-page:not(.auth-page) .category-normal {
+  background: #dce9df;
+  color: #315f4c;
+}
+
+.mobile-page:not(.auth-page) .medication-summary,
+.mobile-page:not(.auth-page) .dashboard-shortcut,
+.mobile-page:not(.auth-page) .dashboard-note,
+.mobile-page:not(.auth-page) .medication-card,
+.mobile-page:not(.auth-page) .chart-card,
+.mobile-page:not(.auth-page) .history-row,
+.mobile-page:not(.auth-page) .profile-identity,
+.mobile-page:not(.auth-page) .profile-form,
+.mobile-page:not(.auth-page) .preference-card,
+.mobile-page:not(.auth-page) .info-card,
+.mobile-page:not(.auth-page) .history-link,
+.mobile-page:not(.auth-page) .tips-card {
+  background: var(--surface);
+}
+
+.mobile-page:not(.auth-page) .medication-summary {
+  margin-bottom: 24px;
+}
+
+.mobile-page:not(.auth-page) .dashboard-shortcut {
+  border-color: #d8d1d9;
+  border-radius: 18px;
+}
+
+.mobile-page:not(.auth-page) .dashboard-shortcut:nth-child(n) {
+  background: var(--surface);
+}
+
+.mobile-page:not(.auth-page) .dashboard-shortcut:hover,
+.mobile-page:not(.auth-page) .history-link:hover,
+.mobile-page:not(.auth-page) .medication-card:hover {
+  border-color: #8d828f;
+}
+
+.mobile-page:not(.auth-page) .dashboard-note {
+  background: #edf3ee;
+}
+
+.mobile-page:not(.auth-page) .button,
+.mobile-page:not(.auth-page) .button-small,
+.mobile-page:not(.auth-page) .bp-action {
+  border-radius: 15px;
+}
+
+.mobile-page:not(.auth-page) .button-primary {
+  min-height: 56px;
+  margin: 4px 0 12px;
+  border-radius: 16px;
+  color: #fff;
+  font-size: 17px;
+}
+
+.mobile-page:not(.auth-page) .button-dark {
+  background: var(--ink);
+  color: #fff;
+}
+
+.mobile-page:not(.auth-page) button[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+  box-shadow: none;
+}
+
+.mobile-page:not(.auth-page) .empty-state .button-dark,
+.mobile-page:not(.auth-page) .profile-form .button-dark,
+.mobile-page:not(.auth-page) .treatment-add-button {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: none;
+}
+
+.mobile-page:not(.auth-page) .empty-state .button-dark:hover,
+.mobile-page:not(.auth-page) .profile-form .button-dark:hover,
+.mobile-page:not(.auth-page) .treatment-add-button:hover {
+  background: #603a73;
+}
+
+.mobile-page:not(.auth-page) .button-outline {
+  border-color: #8d828f;
+  color: var(--ink);
+}
+
+.mobile-page:not(.auth-page) .button-add-medication {
+  min-height: 58px;
+  border: 1px solid #8d828f;
+  border-radius: 17px;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.mobile-page:not(.auth-page) .button-add-medication:hover {
+  border-color: var(--primary);
+  box-shadow: none;
+}
+
+.mobile-page:not(.auth-page) .text-link,
+.mobile-page:not(.auth-page) .inline-link,
+.mobile-page:not(.auth-page) .dashboard-text-link,
+.mobile-page:not(.auth-page) .history-link-arrow,
+.mobile-page:not(.auth-page) .history-link-icon {
+  color: var(--primary);
+}
+
+.mobile-page:not(.auth-page) .history-link-icon {
+  background: var(--primary-soft);
+}
+
+.mobile-page:not(.auth-page) .bottom-nav {
+  height: 70px;
+  padding: 6px;
+  border: 1px solid #8d828f;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(48, 43, 52, 0.12);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.mobile-page:not(.auth-page) .nav-item {
+  border-radius: 16px;
+  font-size: 13px;
+}
+
+.mobile-page:not(.auth-page) .nav-item.nav-active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  box-shadow: none;
+}
+
+.mobile-page:not(.auth-page) .page-header {
+  margin-bottom: 20px;
+}
+
+.mobile-page:not(.auth-page) .page-header h1 {
+  color: var(--ink);
+  font-size: 26px;
+  letter-spacing: -0.5px;
+}
+
+.mobile-page:not(.auth-page) .back-round {
+  border: 1px solid #8d828f;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.mobile-page:not(.auth-page) .bp-input-card {
+  min-height: 166px;
+  border: 1px solid #8d828f;
+  border-radius: 20px;
+}
+
+.mobile-page:not(.auth-page) .bp-input-card input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.mobile-page:not(.auth-page) .choice-pills button {
+  border-color: #8d828f;
+  border-radius: 14px;
+}
+
+.mobile-page:not(.auth-page) .choice-pills button.choice-selected {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.mobile-page:not(.auth-page) .number-stepper-controls button {
+  border-color: #8d828f;
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.mobile-page:not(.auth-page) .check-card {
+  border: 1px solid #d8d1d9;
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.mobile-page:not(.auth-page) .symptom-notes {
+  margin: 0;
+  border: 1px solid #b5a8b8;
+  border-radius: 16px;
+  background: #f1ebf2;
+}
+
+.mobile-page:not(.auth-page) .symptom-notes textarea,
+.mobile-page:not(.auth-page) .field-label input,
+.mobile-page:not(.auth-page) .time-entry input,
+.mobile-page:not(.auth-page) .input-with-suffix input {
+  border-color: #8d828f;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.mobile-page:not(.auth-page) .medication-next {
+  border-color: #9b83a6;
+  background: #f4eff5;
+  box-shadow: none;
+}
+
+.mobile-page:not(.auth-page) .schedule-entry {
+  border-color: #d8d1d9;
+  border-radius: 15px;
+  background: #f7f5f2;
+}
+
+.mobile-page:not(.auth-page) .medication-edit {
+  border-color: #8d828f;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: #603a73;
+}
+
+.mobile-page:not(.auth-page) .button-small.button-outline {
+  border-color: #8d828f;
+  color: var(--ink);
+}
+
+.mobile-page:not(.auth-page) .inline-feedback {
+  border: 1px solid #b5a8b8;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: #452353;
+}
+
+.mobile-page:not(.auth-page) .adherence-card {
+  border-color: #b5a982;
+  border-radius: 20px;
+  background: #f7f0df;
+  box-shadow: none;
+}
+
+.mobile-page:not(.auth-page) .adherence-period {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--butter-ink);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.mobile-page:not(.auth-page) .medication-progress {
+  background: #e6e0e5;
+}
+
+.mobile-page:not(.auth-page) .medication-progress span {
+  background: var(--primary);
+}
+
+.mobile-page:not(.auth-page) .education-boundary,
+.mobile-page:not(.auth-page) .interaction-warning {
+  border-color: #b5a982;
+  border-radius: 16px;
+  background: #f7f0df;
+}
+
+.mobile-page:not(.auth-page) .education-boundary-icon,
+.mobile-page:not(.auth-page) .interaction-warning-icon {
+  background: #eee5f2;
+  color: #603a73;
+}
+
+.mobile-page:not(.auth-page) .education-boundary h2,
+.mobile-page:not(.auth-page) .interaction-warning h2 {
+  color: var(--ink);
+}
+
+.mobile-page:not(.auth-page) .education-boundary p,
+.mobile-page:not(.auth-page) .interaction-warning p {
+  color: #514a55;
+}
+
+.mobile-page:not(.auth-page) .education-tabs button.segment-selected {
+  background: var(--primary-soft);
+  color: #603a73;
+  box-shadow: none;
+}
+
+.mobile-page:not(.auth-page) .hypertension-intro {
+  border: 1px solid #d8d1d9;
+  background: var(--surface);
+}
+
+.mobile-page:not(.auth-page) .hypertension-eyebrow,
+.mobile-page:not(.auth-page) .hypertension-sources a {
+  color: #603a73;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.mobile-page:not(.auth-page) .info-fields > div:not(.info-source),
+.mobile-page:not(.auth-page) .info-fields > div:nth-child(n) {
+  border: 1px solid #e1dbe2;
+  background: #f7f5f2;
+}
+
+.mobile-page:not(.auth-page) .info-fields h3 {
+  color: var(--ink);
+}
+
+.mobile-page:not(.auth-page) .profile-identity,
+.mobile-page:not(.auth-page) .profile-form,
+.mobile-page:not(.auth-page) .preference-card,
+.mobile-page:not(.auth-page) .history-row,
+.mobile-page:not(.auth-page) .chart-card,
+.mobile-page:not(.auth-page) .info-card,
+.mobile-page:not(.auth-page) .history-empty,
+.mobile-page:not(.auth-page) .history-loading,
+.mobile-page:not(.auth-page) .education-empty,
+.mobile-page:not(.auth-page) .treatment-visit-card,
+.mobile-page:not(.auth-page) .treatment-visit-form {
+  border-color: #d8d1d9;
+  box-shadow: none;
+}
+
+.mobile-page:not(.auth-page) .chart-period,
+.mobile-page:not(.auth-page) .history-list-heading > span {
+  border: 1px solid #d8d1d9;
+  background: #f1ebf2;
+  color: var(--ink);
+}
+
+.mobile-page:not(.auth-page) .chart-grid {
+  stroke: #ded8df;
+}
+
+.mobile-page:not(.auth-page) .danger-call {
+  border-radius: 16px;
+  background: var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-page:not(.auth-page) .education-content {
+    animation: none;
+  }
+}
+
+.mobile-page:not(.auth-page) *,
+.mobile-page:not(.auth-page) *::before,
+.mobile-page:not(.auth-page) *::after {
+  animation: none !important;
 }

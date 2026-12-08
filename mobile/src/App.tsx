@@ -701,11 +701,11 @@ function HomeScreen(props: {
         </div>
         <div className="medication-metrics">
           <div>
-            <strong>{!props.authenticated || !props.medicationStatusAvailable ? '—' : `${props.medicationTakenCount} dari ${props.medicationCount}`}</strong>
+            <strong>{!props.authenticated || !props.medicationStatusAvailable ? 'Belum ada' : `${props.medicationTakenCount} dari ${props.medicationCount}`}</strong>
             <span>selesai hari ini</span>
           </div>
           <div>
-            <strong>{props.adherence === null ? '—' : `${Math.round(props.adherence)}%`}</strong>
+            <strong>{props.adherence === null ? 'Belum ada' : `${Math.round(props.adherence)}%`}</strong>
             <span>kepatuhan 7 hari</span>
           </div>
         </div>
@@ -816,7 +816,7 @@ function ProgressRing({ percent }: { percent: number | null }) {
     <svg className="progress-ring" viewBox="0 0 64 64" aria-label={percent === null ? 'Data kepatuhan belum tersedia' : `Kepatuhan ${Math.round(normalized)} persen`} role="img">
       <circle className="ring-track" cx="32" cy="32" r="26" />
       <circle className="ring-value" cx="32" cy="32" r="26" strokeDasharray="163.4" strokeDashoffset={163.4 * (1 - normalized / 100)} />
-      <text className="ring-label" x="32" y="33" transform="rotate(90 32 33)">{percent === null ? '—' : `${Math.round(normalized)}%`}</text>
+      <text className="ring-label" x="32" y="33" transform="rotate(90 32 33)">{percent === null ? '' : `${Math.round(normalized)}%`}</text>
     </svg>
   )
 }
@@ -1024,7 +1024,7 @@ function RecordScreen({ authenticated, onLogin, onSaved }: {
           diastolic: diastolicValue,
           ...(pulseValue !== undefined ? { pulse: pulseValue } : {}),
           note: severeSymptoms && symptomNote.trim()
-            ? `${condition} — Gejala: ${symptomNote.trim()}`
+            ? `${condition}, gejala: ${symptomNote.trim()}`
             : condition,
           hasSevereSymptoms: severeSymptoms,
           measuredAt: new Date().toISOString(),
@@ -1049,7 +1049,7 @@ function RecordScreen({ authenticated, onLogin, onSaved }: {
             <div className="bp-input-card sky-card">
               <label htmlFor="bp-systolic">Sistolik (atas)</label>
               <div className="bp-number-row">
-                <input id="bp-systolic" className="custom-stepper-input" inputMode="numeric" pattern="[0-9]*" type="number" min="50" max="300" required value={systolic} onChange={(event) => setSystolic(event.target.value)} placeholder="—" />
+                <input id="bp-systolic" className="custom-stepper-input" inputMode="numeric" pattern="[0-9]*" type="number" min="50" max="300" required value={systolic} onChange={(event) => setSystolic(event.target.value)} placeholder="" />
                 <NumberStepperButtons value={systolic} min={50} max={300} label="sistolik" onChange={setSystolic} />
               </div>
               <span>mmHg</span>
@@ -1057,7 +1057,7 @@ function RecordScreen({ authenticated, onLogin, onSaved }: {
             <div className="bp-input-card mint-card">
               <label htmlFor="bp-diastolic">Diastolik (bawah)</label>
               <div className="bp-number-row">
-                <input id="bp-diastolic" className="custom-stepper-input" inputMode="numeric" pattern="[0-9]*" type="number" min="30" max="200" required value={diastolic} onChange={(event) => setDiastolic(event.target.value)} placeholder="—" />
+                <input id="bp-diastolic" className="custom-stepper-input" inputMode="numeric" pattern="[0-9]*" type="number" min="30" max="200" required value={diastolic} onChange={(event) => setDiastolic(event.target.value)} placeholder="" />
                 <NumberStepperButtons value={diastolic} min={30} max={200} label="diastolik" onChange={setDiastolic} />
               </div>
               <span>mmHg</span>
@@ -1067,7 +1067,7 @@ function RecordScreen({ authenticated, onLogin, onSaved }: {
             <label htmlFor="bp-pulse">Denyut nadi (opsional)</label>
             <div className="input-with-suffix">
               <div className="pulse-number-row">
-                <input id="bp-pulse" className="custom-stepper-input" inputMode="numeric" type="number" min="30" max="250" value={pulse} onChange={(event) => setPulse(event.target.value)} placeholder="—" />
+                <input id="bp-pulse" className="custom-stepper-input" inputMode="numeric" type="number" min="30" max="250" value={pulse} onChange={(event) => setPulse(event.target.value)} placeholder="" />
                 <NumberStepperButtons value={pulse} min={30} max={250} label="denyut nadi" onChange={setPulse} compact />
               </div>
               <span>kali/menit</span>
@@ -1385,12 +1385,12 @@ function HistoryScreen({ range, onRange, records, summary, loading, authenticate
                 <svg className="history-chart" viewBox="0 0 320 210" role="img" aria-label={`Grafik sistolik dan diastolik, ${chartPoints.length} catatan`}>
                   <defs>
                     <linearGradient id="systolic-area" x1="0" x2="0" y1="0" y2="1">
-                      <stop offset="0%" stopColor="#1d4ed8" stopOpacity="0.18" />
-                      <stop offset="100%" stopColor="#1d4ed8" stopOpacity="0.01" />
+                      <stop offset="0%" stopColor="#75498b" stopOpacity="0.18" />
+                      <stop offset="100%" stopColor="#75498b" stopOpacity="0.01" />
                     </linearGradient>
                     <linearGradient id="diastolic-area" x1="0" x2="0" y1="0" y2="1">
-                      <stop offset="0%" stopColor="#15803d" stopOpacity="0.12" />
-                      <stop offset="100%" stopColor="#15803d" stopOpacity="0.01" />
+                      <stop offset="0%" stopColor="#527e63" stopOpacity="0.12" />
+                      <stop offset="100%" stopColor="#527e63" stopOpacity="0.01" />
                     </linearGradient>
                   </defs>
                   {[30, 80, 130, 180].map((y) => <line key={y} x1="0" x2="320" y1={y} y2={y} className="chart-grid" />)}
@@ -1415,9 +1415,9 @@ function HistoryScreen({ range, onRange, records, summary, loading, authenticate
                 )}
               </section>
               <div className="summary-grid history-summary">
-                <StatCard title="Rata-rata" value={`${average?.systolic ?? '—'}/${average?.diastolic ?? '—'}`} unit={average ? 'mmHg' : ''} color="mint-card" />
-                <StatCard title="Tertinggi" value={`${highest?.systolic ?? '—'}/${highest?.diastolic ?? '—'}`} unit={highest ? 'mmHg' : ''} color="sky-card" />
-                <StatCard title="Terendah" value={`${lowest?.systolic ?? '—'}/${lowest?.diastolic ?? '—'}`} unit={lowest ? 'mmHg' : ''} color="butter-card" />
+                <StatCard title="Rata-rata" value={average ? `${average.systolic ?? '-'}/${average.diastolic ?? '-'}` : 'Belum ada'} unit={average ? 'mmHg' : ''} color="mint-card" />
+                <StatCard title="Tertinggi" value={highest ? `${highest.systolic ?? '-'}/${highest.diastolic ?? '-'}` : 'Belum ada'} unit={highest ? 'mmHg' : ''} color="sky-card" />
+                <StatCard title="Terendah" value={lowest ? `${lowest.systolic ?? '-'}/${lowest.diastolic ?? '-'}` : 'Belum ada'} unit={lowest ? 'mmHg' : ''} color="butter-card" />
               </div>
               <section className="history-list">
                 <div className="history-list-heading">
@@ -1587,7 +1587,7 @@ function EducationScreen({ medications, onOpenMeds }: { medications: Medication[
                     {selectedMedications.map((medication, index) => (
                       <li key={medication.id ?? `${medication.name ?? 'obat'}-${index}`}>
                         <strong>{medication.name || 'Nama obat tidak tersedia'}</strong>
-                        {medication.strength && ` — ${medication.strength}`}
+                        {medication.strength && `, ${medication.strength}`}
                       </li>
                     ))}
                   </ul>
@@ -1729,7 +1729,7 @@ function ProfileScreen({ profile, authenticated, onLogin, onLogout, remindersEna
             <p>{canUseReminders ? 'Pengingat dibuat dari jadwal yang Anda atur.' : 'Alarm tersedia setelah aplikasi dipasang di Android.'}</p>
           </section>
           <button type="button" className="button button-danger-outline" onClick={onDelete}>Hapus akun dan semua data</button>
-          <button type="button" className="button button-dark" onClick={() => void onLogout()}>Keluar</button>
+          <button type="button" className="button button-outline" onClick={() => void onLogout()}>Keluar</button>
         </>
       )}
     </>
