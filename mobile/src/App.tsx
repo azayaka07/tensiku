@@ -438,7 +438,7 @@ function App() {
   const todayTaken = todayItems.filter((item) => item.taken === true || (typeof item.status === 'string' && item.status.toUpperCase() === 'TAKEN')).length
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${authReady && !authenticated ? ' auth-mode' : ''}`}>
       <main className={`mobile-page${authReady && !authenticated ? ' auth-page' : ''}`}>
         {!authReady && <div className="boot-status" role="status">Memuat sesi aman…</div>}
         <div key={screen} className="screen-transition">
@@ -879,14 +879,16 @@ function AuthScreen({ onAuthenticated, onPrivacy }: {
   return (
     <section className="auth-screen">
       <div className="brand-lockup">
-        <svg className="brand-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z" /></svg>
+        <span className="brand-mark">
+          <svg className="brand-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z" /></svg>
+        </span>
         <strong>TensiKu</strong>
       </div>
-      <h1 className="auth-title">{mode === 'login' ? 'Masuk ke TensiKu' : 'Buat akun TensiKu'}</h1>
+      <h1 className="auth-title">{mode === 'login' ? 'Masuk ke TensiKu' : 'Buat akun, mulai catat dengan tenang.'}</h1>
       <p className="auth-intro">
         {mode === 'login'
-          ? 'Masuk untuk melihat catatan tensi dan jadwal obat Anda.'
-          : 'Daftar untuk menyimpan catatan tensi dan mengatur pengingat obat.'}
+          ? 'Masuk untuk melihat catatan tekanan darah dan jadwal obatmu.'
+          : 'Simpan catatan tekanan darah dan obatmu di satu tempat. Isi data ini dulu, nanti kamu bisa masuk pakai e-mail.'}
       </p>
       <div className="segmented" role="tablist" aria-label="Pilih masuk atau daftar">
         <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'segment-selected' : ''} onClick={() => { setMode('login'); setFormError('') }}>Masuk</button>
@@ -894,13 +896,14 @@ function AuthScreen({ onAuthenticated, onPrivacy }: {
       </div>
       <form className="form-stack" onSubmit={(event) => void submit(event)}>
         {mode === 'register' && (
-          <label className="field-label">Nama
-            <input autoComplete="name" required value={name} onChange={(event) => setName(event.target.value)} placeholder="Nama Anda" />
+          <label className="field-label">Nama lengkap
+            <input autoComplete="name" required value={name} onChange={(event) => setName(event.target.value)} placeholder="Nama yang biasa kamu pakai" />
           </label>
         )}
         {mode === 'register' && (
           <label className="field-label">Nomor WhatsApp
             <input type="tel" inputMode="tel" autoComplete="tel" required value={whatsapp} onChange={(event) => setWhatsapp(event.target.value)} placeholder="08xx atau +62..." />
+            <small className="field-hint">Gunakan nomor yang masih aktif.</small>
           </label>
         )}
         <label className="field-label">E-mail
@@ -940,13 +943,13 @@ function AuthScreen({ onAuthenticated, onPrivacy }: {
         {mode === 'register' && (
           <div className="consent-line">
             <input id="health-consent" type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
-            <span><label htmlFor="health-consent">Saya menyetujui pengolahan data kesehatan untuk layanan TensiKu.</label> <button type="button" className="inline-link" onClick={onPrivacy}>Baca informasi privasi</button></span>
+            <span><label htmlFor="health-consent">Saya setuju data kesehatan saya dipakai untuk layanan TensiKu.</label> <button type="button" className="inline-link" onClick={onPrivacy}>Baca info privasi</button></span>
           </div>
         )}
         {formError && <p className="form-error" role="alert">{formError}</p>}
         <button className="button button-primary" disabled={busy}>{busy ? 'Memproses…' : mode === 'login' ? 'Masuk' : 'Daftar'}</button>
       </form>
-      <p className="disclaimer">TensiKu tidak mendiagnosis dan tidak menggantikan dokter atau apoteker.</p>
+      <p className="disclaimer">TensiKu membantu mencatat, bukan menggantikan saran dokter atau apoteker.</p>
     </section>
   )
 }

@@ -3413,6 +3413,240 @@ input:focus-visible {
   outline-color: var(--primary);
 }
 
+.app-shell.auth-mode {
+  background: #f5f2ed;
+}
+
+.mobile-page.auth-page {
+  padding: 26px 20px 32px;
+}
+
+.auth-screen {
+  max-width: 430px;
+  margin: 0 auto;
+  padding-top: 2px;
+}
+
+.auth-screen .brand-lockup {
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 0 0 32px;
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+
+.auth-screen .brand-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 13px;
+  background: #eee5f2;
+}
+
+.auth-screen .brand-heart {
+  width: 21px;
+  height: 21px;
+  color: #75498b;
+  animation: none;
+}
+
+.auth-screen .auth-title {
+  max-width: 350px;
+  margin: 0 0 10px;
+  text-align: left;
+  font-size: clamp(29px, 8vw, 35px);
+  line-height: 1.12;
+  letter-spacing: -1.2px;
+}
+
+.auth-screen .auth-intro {
+  max-width: 360px;
+  margin: 0 0 24px;
+  color: #625c65;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.auth-screen .segmented {
+  gap: 4px;
+  margin-bottom: 22px;
+  padding: 4px;
+  border: 1px solid #8d828f;
+  border-radius: 14px;
+  background: #ece7ed;
+}
+
+.auth-screen .segmented button {
+  border-radius: 11px;
+}
+
+.auth-screen .segmented:not(.education-tabs) button.segment-selected {
+  border: 1px solid #8d828f;
+  background: #fff;
+  color: #302b34;
+  box-shadow: 0 2px 6px rgba(48, 43, 52, 0.1);
+}
+
+.auth-screen .segmented button:hover:not(.segment-selected) {
+  background: #ded5e2;
+}
+
+.auth-screen .segmented button:active {
+  transform: translateY(1px);
+}
+
+.auth-screen .form-stack {
+  gap: 18px;
+}
+
+.auth-screen .field-label {
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.auth-screen .field-label input {
+  min-height: 56px;
+  padding: 0 16px;
+  border: 1px solid #8d828f;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: none;
+  font-size: 16px;
+}
+
+.auth-screen .field-label input::placeholder {
+  color: #625c65;
+}
+
+.auth-screen .field-label input:focus-visible {
+  outline: 3px solid #75498b;
+  outline-offset: 3px;
+  border-color: #75498b;
+  box-shadow: none;
+}
+
+.field-hint {
+  margin-top: -2px;
+  color: #625c65;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.auth-screen .password-toggle {
+  width: 44px;
+  height: 44px;
+  color: #514a55;
+}
+
+.auth-screen .password-toggle:hover,
+.auth-screen .password-toggle:focus-visible {
+  background: #eee5f2;
+  color: #633d79;
+}
+
+.auth-screen .password-toggle:focus-visible {
+  outline: 3px solid #75498b;
+  outline-offset: 1px;
+}
+
+.auth-screen .remember-option {
+  min-height: 44px;
+  align-items: flex-start;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.auth-screen .consent-line {
+  gap: 11px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.auth-screen .consent-line input {
+  width: 20px;
+  height: 20px;
+  flex-basis: 20px;
+  margin-top: 2px;
+}
+
+.auth-screen .inline-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 2px;
+  color: #633d79;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-screen .inline-link:hover,
+.auth-screen .inline-link:active {
+  color: #452353;
+}
+
+.auth-screen .consent-line label {
+  cursor: pointer;
+}
+
+.auth-screen .button-primary {
+  min-height: 56px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #75498b;
+  box-shadow: none;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.auth-screen .button-primary:hover {
+  background: #603a73;
+}
+
+.auth-screen .button-primary:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.auth-screen .form-error {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fdecec;
+  color: #8a1c1c;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.auth-screen .disclaimer {
+  margin: 22px 0 0;
+  color: #625c65;
+  font-size: 13px;
+}
+
+.auth-page .screen-transition > .auth-screen {
+  animation: none;
+}
+
+@media (max-width: 380px) {
+  .mobile-page.auth-page {
+    padding: 22px 18px 28px;
+  }
+
+  .auth-screen .brand-lockup {
+    margin-bottom: 26px;
+  }
+
+  .auth-screen .form-stack {
+    gap: 15px;
+  }
+}
+
 @media (min-width: 520px) {
   .mobile-page {
     border-right: 1px solid rgba(255, 255, 255, 0.55);
