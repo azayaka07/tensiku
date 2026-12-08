@@ -1874,6 +1874,287 @@
   line-height: 1.45;
 }
 
+.history-section-tabs {
+  margin-bottom: 16px;
+}
+
+.history-section-tabs button {
+  font-size: 14px;
+}
+
+.treatment-history-heading,
+.treatment-medication-heading,
+.treatment-visit-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.treatment-history-heading {
+  margin-bottom: 14px;
+}
+
+.treatment-history-heading h2,
+.treatment-medication-heading h3,
+.treatment-visit-header h3 {
+  margin: 0 0 5px;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.treatment-history-heading p,
+.treatment-medication-heading p,
+.treatment-visit-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.treatment-add-button {
+  width: auto;
+  min-width: 138px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+}
+
+.treatment-visit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 16px;
+  border: 1px solid #e8e0ee;
+  background: #fff;
+}
+
+.treatment-visit-form > h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.treatment-visit-form .field-label input,
+.treatment-visit-form .field-label select,
+.treatment-visit-form .field-label textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 13px;
+  border: 1px solid #e3dce8;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+
+.treatment-visit-form .field-label textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.treatment-visit-form .field-label input:focus-visible,
+.treatment-visit-form .field-label select:focus-visible,
+.treatment-visit-form .field-label textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.treatment-form-grid,
+.treatment-bp-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.treatment-bp-fields {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #e9e2ef;
+  border-radius: 16px;
+}
+
+.treatment-bp-fields legend,
+.treatment-medication-entry legend {
+  padding: 0 5px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.treatment-medication-heading {
+  align-items: center;
+  margin-top: 4px;
+}
+
+.treatment-medication-heading .text-link {
+  flex: 0 0 auto;
+}
+
+.treatment-medication-entry {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 15px 12px 12px;
+  border: 1px solid #e9e2ef;
+  border-radius: 16px;
+}
+
+.treatment-remove-medication {
+  position: absolute;
+  top: -1px;
+  right: 12px;
+  padding: 3px 6px;
+  background: #fff;
+  color: var(--danger-ink);
+  font-size: 13px;
+}
+
+.treatment-form-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.treatment-visit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.treatment-visit-card {
+  border: 1px solid #e8e0ee;
+  background: #fff;
+}
+
+.treatment-visit-header {
+  padding-bottom: 11px;
+  border-bottom: 1px solid #eee8f2;
+}
+
+.treatment-visit-header time {
+  display: block;
+  margin-bottom: 6px;
+  color: #8540aa;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.treatment-delete {
+  flex: 0 0 auto;
+  color: var(--danger-ink);
+  font-size: 13px;
+}
+
+.treatment-visit-reading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.treatment-visit-reading strong {
+  color: var(--ink);
+  font-size: 19px;
+}
+
+.treatment-visit-reading small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.treatment-visit-note {
+  margin: 12px 0;
+  color: #514b59;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.treatment-visit-meds {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.treatment-visit-meds h4 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.treatment-visit-med {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 13px;
+  background: #f8f5fa;
+}
+
+.treatment-visit-med > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.treatment-visit-med strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.treatment-visit-med span,
+.treatment-visit-med small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.treatment-change {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: #6f318f !important;
+  font-size: 11px !important;
+  font-weight: 700;
+}
+
+.treatment-history-empty {
+  border: 1px solid #e8e0ee;
+  background: #fff;
+}
+
+.treatment-history-empty h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.treatment-history-empty p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.treatment-history-empty .button {
+  min-height: 48px;
+  font-size: 15px;
+}
+
 .chart-card {
   margin-bottom: 14px;
   padding: 18px 16px 14px;
@@ -2244,6 +2525,79 @@
 .education-content {
   margin-bottom: 18px;
   animation: education-panel-in 280ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.hypertension-intro {
+  margin-bottom: 16px;
+  border-left: 4px solid var(--primary);
+  background: #fff;
+}
+
+.hypertension-eyebrow {
+  color: #8540aa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hypertension-intro h2 {
+  margin: 8px 0 6px;
+  font-size: 21px;
+}
+
+.hypertension-intro p,
+.hypertension-topic-body,
+.hypertension-sources p {
+  margin: 0;
+  color: #514b59;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.hypertension-topic .info-toggle {
+  min-height: 52px;
+}
+
+.hypertension-topic .info-toggle > strong {
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.hypertension-topic-body {
+  padding-top: 12px;
+  border-top: 1px solid #eee7f3;
+}
+
+.hypertension-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 16px;
+  border: 1px solid #e8e0ee;
+  background: #fff;
+}
+
+.hypertension-sources h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.hypertension-sources a {
+  color: #6f318f;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hypertension-sources p {
+  padding-top: 10px;
+  border-top: 1px solid #eee7f3;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .education-empty {

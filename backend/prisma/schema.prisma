@@ -10,6 +10,7 @@ datasource db {
 model User {
   id           String                @id @default(uuid())
   email        String                @unique
+  whatsapp     String?               @unique
   passwordHash String
   name         String
   birthYear    Int?
@@ -18,6 +19,7 @@ model User {
   createdAt    DateTime              @default(now())
   records      BloodPressureRecord[]
   medications  Medication[]
+  treatmentVisits TreatmentVisit[]
 }
 
 model BloodPressureRecord {
@@ -57,4 +59,41 @@ model MedicationLog {
   loggedAt     DateTime   @default(now())
 
   @@unique([medicationId, scheduledAt])
+}
+
+enum TreatmentMedicationChange {
+  CONTINUED
+  ADDED
+  REPLACED
+  DOSE_INCREASED
+  DOSE_REDUCED
+  STOPPED
+}
+
+model TreatmentVisit {
+  id         String                   @id @default(uuid())
+  userId     String
+  user       User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  visitedAt  DateTime
+  clinic     String?
+  clinician  String?
+  systolic   Int?
+  diastolic  Int?
+  note       String?
+  createdAt  DateTime                 @default(now())
+  medications TreatmentVisitMedication[]
+
+  @@index([userId, visitedAt])
+}
+
+model TreatmentVisitMedication {
+  id              String                     @id @default(uuid())
+  visitId         String
+  visit           TreatmentVisit             @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  name            String
+  strength        String?
+  dosage          String?
+  changeType      TreatmentMedicationChange
+  previousName    String?
+  previousDosage  String?
 }

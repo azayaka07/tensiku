@@ -51,6 +51,7 @@ tensiku/
 
 ### MVP (wajib)
 - Daftar, login, logout, hapus akun
+- Nomor WhatsApp wajib saat daftar; email tetap menjadi ID login dan akun lama tetap dapat masuk
 - Catat tekanan darah (sistolik, diastolik, nadi opsional, tanggal/jam, catatan/kondisi saat mengukur)
 - Kategori tekanan darah muncul otomatis setelah simpan
 - Peringatan bahaya (merah) bila tensi sangat tinggi atau ada gejala berat
@@ -58,7 +59,8 @@ tensiku/
 - Pengingat obat (alarm harian) dan tombol **Sudah minum / Terlewat**
 - Indikator kepatuhan (persentase 7 hari terakhir)
 - Riwayat dan grafik garis (7 hari, 30 hari, 3 bulan)
-- Info obat antihipertensi (kartu per golongan)
+- Riwayat kunjungan berobat: tanggal, fasilitas/dokter, tekanan darah, catatan, obat+dosis, dan perubahan obat
+- Edukasi hipertensi (pengertian, penyebab/proses, gejala, risiko, pencegahan, penanganan) dan info obat antihipertensi
 - Beranda ringkasan hari ini
 
 ### Tambahan (hanya jika diminta, fase terakhir)
@@ -147,7 +149,7 @@ Catatan: tabel ini sedikit lebih rinci dari "3 tabel" di dokumen konsep (jadwal 
 
 | Method | Path | Keterangan |
 |---|---|---|
-| POST | `/auth/register` | Email, password, nama, `consent: true` wajib |
+| POST | `/auth/register` | Email, password, nama, WhatsApp, `consent: true` wajib |
 | POST | `/auth/login` | Mengembalikan access + refresh token |
 | POST | `/auth/refresh` | Tukar refresh token |
 | GET/PATCH | `/me` | Profil |
@@ -155,6 +157,8 @@ Catatan: tabel ini sedikit lebih rinci dari "3 tabel" di dokumen konsep (jadwal 
 | POST | `/bp-records` | Simpan; respons memuat `category` dan pesan |
 | GET | `/bp-records?from=&to=` | Riwayat |
 | GET | `/bp-records/summary?range=7d\|30d\|3m` | Rata-rata + titik grafik |
+| GET/POST | `/treatment-visits` | Daftar dan catat kunjungan berobat |
+| DELETE | `/treatment-visits/:id` | Hapus catatan kunjungan milik pengguna |
 | POST/GET/PATCH/DELETE | `/medications` | CRUD obat dan jadwal jam |
 | POST | `/medication-logs` | Tandai Sudah minum / Terlewat |
 | GET | `/medication-logs/adherence?range=7d` | Persentase kepatuhan |
@@ -326,17 +330,18 @@ theme: { extend: {
   fontFamily: { sans: ['"DM Sans"','sans-serif'] } } }
 ```
 
-### 14.2 Layar (9)
+### 14.2 Layar (10)
 
 1. **Beranda**: sapaan + tanggal + tombol lonceng; kartu **mint** tensi terakhir (angka 60, chip "Normal", garis detak EKG di bawah, ikon jantung berdenyut); dua kartu: **sky** "Obat hari ini" (ring 50%, "1 dari 2") dan **butter** "Kepatuhan" (ring 86%); tombol biru "+ Catat Tensi"; kartu putih "Tips hari ini"; menu bawah (Beranda aktif).
 2. **Catat Tekanan Darah**: dua kartu berdampingan **sky** Sistolik (atas) dan **mint** Diastolik (bawah), angka 60 + tombol bulat − dan +; kartu putih "Denyut nadi (opsional)"; pill kondisi (Istirahat terpilih, Habis olahraga, Lainnya); checkbox gejala berat; kartu **mint** "Kategori muncul otomatis" dengan chip kategori; tombol "Simpan"; menu bawah (Catat aktif).
 3. **Pengingat Obat**: kartu **butter** ring kepatuhan 86% + "Bagus, pertahankan!"; kartu jadwal (jam 28 bold, nama obat) dengan chip "Sudah minum" (mint, centang tergambar); kartu jadwal berikutnya berbingkai biru 2px dengan chip "Berikutnya" dan tombol "Sudah minum" (ink) + "Terlewat" (garis ink); tombol putus-putus "+ Tambah obat"; disclaimer; menu (Obat aktif).
 4. **Peringatan Bahaya**: latar `#FDECEC`, **tanpa menu bawah**; ikon peringatan merah dengan gelombang berdenyut, angka tensi, chip "Bahaya"; kartu putih berbingkai merah "Segera ke IGD" + gejala yang dicatat; tombol merah "Hubungi 112"; tombol garis "Cari IGD terdekat"; tautan "Kembali ke Beranda"; disclaimer.
-5. **Riwayat Tensi**: tombol kembali + judul; kontrol segmen 7 hari / 30 hari / 3 bulan; kartu putih grafik garis (Sistolik biru, Diastolik hijau, garis putus-putus batas 140, titik muncul setelah garis tergambar); dua kartu rata-rata (mint) dan tertinggi (sky); daftar riwayat dengan chip kategori.
-6. **Info Obat**: kartu golongan pertama terbuka (sky) berisi Fungsi, Efek samping umum, Tips minum, Kapan ke dokter; kartu golongan lain tertutup (butter, mint) dengan panah; catatan bahwa isi final harus diverifikasi.
-7. **Profil**: avatar + nama + e-mail; kartu data dasar; saklar "Alarm pengingat obat"; tombol garis merah "Hapus akun dan semua data"; tombol ink "Keluar".
-8. **Masuk / Daftar**: logo jantung biru berdenyut + "TensiKu"; segmen Masuk/Daftar; input Nama, E-mail, Kata sandi; checkbox persetujuan data + tautan kebijakan privasi; tombol "Daftar"; disclaimer.
+5. **Riwayat Kesehatan**: tab Tekanan darah (grafik dan catatan) serta Kunjungan berobat (tanggal, klinik/dokter, tensi, catatan, obat, dosis, dan perubahan resep).
+6. **Edukasi & Cek Interaksi**: tab Hipertensi (pengertian, penyebab/proses, gejala, risiko, pencegahan, penanganan), Golongan obat (kegunaan, cara kerja, efek samping, tips, sumber), dan Interaksi.
+7. **Profil**: avatar + nama + e-mail; data dasar dan nomor WhatsApp; saklar "Alarm pengingat obat"; tombol garis merah "Hapus akun dan semua data"; tombol ink "Keluar".
+8. **Masuk / Daftar**: logo jantung biru berdenyut + "TensiKu"; segmen Masuk/Daftar; input Nama, WhatsApp, E-mail, Kata sandi; checkbox persetujuan data + tautan kebijakan privasi; tombol "Daftar"; disclaimer.
 9. **Tambah Obat**: tombol kembali; input Nama obat dan Kekuatan (jumlah dengan pilihan satuan mg/ml); pill Frekuensi; pill Jam minum (dengan ×) + "+ Jam"; saklar "Bunyikan alarm"; disclaimer tentang dosis; tombol "Simpan Obat"; menu (Obat aktif).
+10. **Catat Kunjungan**: tanggal/waktu; fasilitas dan tenaga kesehatan opsional; tekanan darah opsional; catatan pemeriksaan; daftar obat+dosis dengan pilihan tetap, ditambah, diganti, dosis dinaikkan/dikurangi, atau dihentikan.
 
 Catatan: data di desain (128/82, 190/125, Amlodipine, nama, tahun lahir) hanyalah contoh, ambil dari API. Cara membuka Riwayat dan Profil dari Beranda belum digambar: tambahkan ketukan pada kartu tensi terakhir menuju Riwayat dan tombol bulat 52 px di header menuju Profil (keputusan manusia, konfirmasi bila ragu).
 

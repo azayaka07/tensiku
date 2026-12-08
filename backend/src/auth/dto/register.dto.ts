@@ -4,6 +4,7 @@ import {
   IsInt,
   IsOptional,
   IsString,
+  Matches,
   Max,
   Min,
   MinLength,
@@ -20,6 +21,10 @@ export class RegisterDto {
   @IsString()
   @MinLength(1)
   name!: string;
+
+  @IsString()
+  @Matches(/^[0-9+()\-\s]{8,24}$/)
+  whatsapp!: string;
 
   @IsBoolean()
   consent!: boolean;

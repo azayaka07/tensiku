@@ -12,10 +12,12 @@ import type { JwtPayload } from './auth.types.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { RegisterDto } from './dto/register.dto.js';
 import type { LoginDto } from './dto/login.dto.js';
+import { normalizeWhatsappNumber } from './whatsapp.js';
 
 const publicUserSelect = {
   id: true,
   email: true,
+  whatsapp: true,
   name: true,
   birthYear: true,
   gender: true,
@@ -42,10 +44,12 @@ export class AuthService {
     }
     this.validatePasswordLength(input.password);
     const email = input.email.trim().toLowerCase();
+    const whatsapp = normalizeWhatsappNumber(input.whatsapp);
     try {
       const user = await this.prisma.user.create({
         data: {
           email,
+          whatsapp,
           passwordHash: await bcrypt.hash(input.password, 12),
           name: input.name.trim(),
           birthYear: input.birthYear,
@@ -65,7 +69,9 @@ export class AuthService {
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === 'P2002'
       ) {
-        throw new ConflictException('Email tersebut sudah terdaftar.');
+        throw new ConflictException(
+          'Email atau nomor WhatsApp tersebut sudah terdaftar.',
+        );
       }
       throw error;
     }
@@ -129,22 +135,40 @@ export class AuthService {
 
   async updateProfile(
     userId: string,
-    input: { name?: string; birthYear?: number | null; gender?: string | null },
+    input: {
+      name?: string;
+      whatsapp?: string;
+      birthYear?: number | null;
+      gender?: string | null;
+    },
   ) {
     if (input.name !== undefined && !input.name.trim()) {
       throw new UnprocessableEntityException('Nama wajib diisi.');
     }
-    return this.prisma.user.update({
-      where: { id: userId },
-      data: {
-        ...(input.name === undefined ? {} : { name: input.name.trim() }),
-        ...(input.birthYear === undefined
-          ? {}
-          : { birthYear: input.birthYear }),
-        ...(input.gender === undefined ? {} : { gender: input.gender }),
-      },
-      select: publicUserSelect,
-    });
+    try {
+      return await this.prisma.user.update({
+        where: { id: userId },
+        data: {
+          ...(input.name === undefined ? {} : { name: input.name.trim() }),
+          ...(input.whatsapp === undefined
+            ? {}
+            : { whatsapp: normalizeWhatsappNumber(input.whatsapp) }),
+          ...(input.birthYear === undefined
+            ? {}
+            : { birthYear: input.birthYear }),
+          ...(input.gender === undefined ? {} : { gender: input.gender }),
+        },
+        select: publicUserSelect,
+      });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException('Nomor WhatsApp tersebut sudah terdaftar.');
+      }
+      throw error;
+    }
   }
 
   async deleteAccount(userId: string): Promise<{ message: string }> {

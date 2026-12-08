@@ -87,6 +87,11 @@ Sebelum deploy pertama, jalankan migrasi dari folder `backend/` dengan
 npm run db:deploy
 ```
 
+Untuk pembaruan yang menambahkan WhatsApp dan riwayat kunjungan, jalankan
+`npm run db:deploy` dari folder `backend/` sebelum Worker memakai rilis baru.
+Migrasi menambahkan kolom WhatsApp yang nullable untuk mempertahankan akun
+lama; pendaftaran baru tetap mewajibkan nomor WhatsApp.
+
 Hubungkan repo ke **Workers Builds** dengan root directory `backend`, atur
 Build command ke `npm run build`, dan Deploy command ke
 `npm run worker:deploy`. Build ini mengompilasi entry Worker dengan metadata

@@ -34,6 +34,7 @@ describe('AuthService', () => {
         email: 'person@example.com',
         password: 'secure-password',
         name: 'Nama',
+        whatsapp: '081234567890',
         consent: false,
       }),
     ).rejects.toThrow('persetujuan');
@@ -44,6 +45,7 @@ describe('AuthService', () => {
     const user = {
       id: 'user-id',
       email: 'person@example.com',
+      whatsapp: '+6281234567890',
       name: 'Nama',
       birthYear: null,
       gender: null,
@@ -53,6 +55,7 @@ describe('AuthService', () => {
     prisma.user.create.mockResolvedValue(user);
     const result = await service.register({
       email: ' Person@Example.com ',
+      whatsapp: '081234567890',
       password: 'secure-password',
       name: ' Nama ',
       consent: true,
@@ -62,6 +65,7 @@ describe('AuthService', () => {
       expect.objectContaining({
         data: expect.objectContaining({
           email: 'person@example.com',
+          whatsapp: '+6281234567890',
           name: 'Nama',
           passwordHash: expect.stringMatching(/^\$2[aby]\$/),
         }),

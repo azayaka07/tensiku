@@ -4,6 +4,8 @@ import { Capacitor } from '@capacitor/core'
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { apiRequest, getTokens, restoreTokens, saveTokens, type TokenPair } from './api'
 import drugInfo from './content/drug-info.json'
+import hypertensionInfo from './content/hypertension-education.json'
+import TreatmentHistoryPanel from './TreatmentHistoryPanel'
 import {
   cancelMedicationReminders,
   requestReminderPermissions,
@@ -49,6 +51,7 @@ interface UserProfile extends UnknownRecord {
   id?: string
   name?: string
   email?: string
+  whatsapp?: string | null
   birthYear?: number
   gender?: string
 }
@@ -559,7 +562,7 @@ function App() {
         <div className="dialog-backdrop" role="presentation" onClick={() => setPrivacyOpen(false)}>
           <section className="dialog-card" role="dialog" aria-modal="true" aria-labelledby="privacy-title" onClick={(event) => event.stopPropagation()}>
             <h2 id="privacy-title">Persetujuan dan privasi</h2>
-            <p>Data kesehatan yang Anda masukkan digunakan untuk menyediakan pencatatan tensi dan pengingat obat. Anda dapat menghapus akun beserta data melalui Profil.</p>
+            <p>Nama, e-mail, dan nomor WhatsApp digunakan untuk akun. Data kesehatan digunakan untuk pencatatan tensi, pengobatan, dan pengingat obat. Anda dapat menghapus akun beserta data melalui Profil.</p>
             <p>Jangan masukkan informasi orang lain tanpa persetujuannya. Kebijakan lengkap perlu ditinjau sebelum aplikasi digunakan secara produksi.</p>
             <button type="button" className="button button-dark" onClick={() => setPrivacyOpen(false)}>Mengerti</button>
           </section>
@@ -828,6 +831,7 @@ function AuthScreen({ onAuthenticated, onPrivacy }: {
 }) {
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [name, setName] = useState('')
+  const [whatsapp, setWhatsapp] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [passwordVisible, setPasswordVisible] = useState(false)
@@ -847,7 +851,7 @@ function AuthScreen({ onAuthenticated, onPrivacy }: {
       const native = Capacitor.isNativePlatform()
       const path = `${native ? '/auth' : '/auth/web'}/${mode}`
       const body = mode === 'register'
-        ? { name: name.trim(), email: email.trim(), password, consent: true, remember: rememberSession }
+        ? { name: name.trim(), whatsapp: whatsapp.trim(), email: email.trim(), password, consent: true, remember: rememberSession }
         : { email: email.trim(), password, remember: rememberSession }
       const response = await apiRequest<UnknownRecord>(path, {
         method: 'POST',
@@ -892,6 +896,11 @@ function AuthScreen({ onAuthenticated, onPrivacy }: {
         {mode === 'register' && (
           <label className="field-label">Nama
             <input autoComplete="name" required value={name} onChange={(event) => setName(event.target.value)} placeholder="Nama Anda" />
+          </label>
+        )}
+        {mode === 'register' && (
+          <label className="field-label">Nomor WhatsApp
+            <input type="tel" inputMode="tel" autoComplete="tel" required value={whatsapp} onChange={(event) => setWhatsapp(event.target.value)} placeholder="08xx atau +62..." />
           </label>
         )}
         <label className="field-label">E-mail
@@ -1302,6 +1311,7 @@ function HistoryScreen({ range, onRange, records, summary, loading, authenticate
   onBack: () => void
   onAdd: () => void
 }) {
+  const [historySection, setHistorySection] = useState<'blood-pressure' | 'treatment'>('blood-pressure')
   const points = records.length ? records : summary?.points ?? summary?.records ?? []
   const chartPoints = points
     .filter((point): point is BloodPressureRecord & { systolic: number; diastolic: number } =>
@@ -1340,17 +1350,23 @@ function HistoryScreen({ range, onRange, records, summary, loading, authenticate
 
   return (
     <>
-      <PageHeader title="Riwayat tensi" onBack={onBack} />
-      <p className="history-intro">Pantau perubahan tekanan darah dari waktu ke waktu.</p>
+      <PageHeader title={historySection === 'blood-pressure' ? 'Riwayat tensi' : 'Riwayat berobat'} onBack={onBack} />
       {!authenticated ? <EmptyState title="Riwayat pribadi" text="Masuk untuk melihat pengukuran dan ringkasan Anda." action="Masuk atau daftar" onAction={onLogin} /> : (
         <>
-          <div className="segmented range-segment" role="group" aria-label="Rentang riwayat">
-            {([['7d', '7 hari'], ['30d', '30 hari'], ['3m', '3 bulan']] as const).map(([value, label]) => <button type="button" key={value} className={range === value ? 'segment-selected' : ''} aria-pressed={range === value} onClick={() => onRange(value)}>{label}</button>)}
+          <div className="segmented history-section-tabs" role="group" aria-label="Jenis riwayat">
+            <button type="button" className={historySection === 'blood-pressure' ? 'segment-selected' : ''} aria-pressed={historySection === 'blood-pressure'} onClick={() => setHistorySection('blood-pressure')}>Tekanan darah</button>
+            <button type="button" className={historySection === 'treatment' ? 'segment-selected' : ''} aria-pressed={historySection === 'treatment'} onClick={() => setHistorySection('treatment')}>Kunjungan berobat</button>
           </div>
-          {loading ? (
-            <section className="card history-loading" role="status">Memuat riwayat tensi…</section>
-          ) : chartPoints.length ? (
+          {historySection === 'treatment' ? <TreatmentHistoryPanel /> : (
             <>
+              <p className="history-intro">Pantau perubahan tekanan darah dari waktu ke waktu.</p>
+              <div className="segmented range-segment" role="group" aria-label="Rentang riwayat">
+                {([['7d', '7 hari'], ['30d', '30 hari'], ['3m', '3 bulan']] as const).map(([value, label]) => <button type="button" key={value} className={range === value ? 'segment-selected' : ''} aria-pressed={range === value} onClick={() => onRange(value)}>{label}</button>)}
+              </div>
+              {loading ? (
+                <section className="card history-loading" role="status">Memuat riwayat tensi…</section>
+              ) : chartPoints.length ? (
+                <>
               <section className="card chart-card">
                 <div className="chart-heading">
                   <div>
@@ -1424,14 +1440,16 @@ function HistoryScreen({ range, onRange, records, summary, loading, authenticate
                   ))}
                 </div>
               </section>
+                </>
+              ) : (
+                <section className="card history-empty">
+                  <span className="history-empty-icon" aria-hidden="true">＋</span>
+                  <h2>Belum ada catatan tensi</h2>
+                  <p>Catat hasil pengukuran untuk mulai melihat grafik dan riwayat Anda.</p>
+                  <button type="button" className="button button-primary" onClick={onAdd}>Catat tensi</button>
+                </section>
+              )}
             </>
-          ) : (
-            <section className="card history-empty">
-              <span className="history-empty-icon" aria-hidden="true">＋</span>
-              <h2>Belum ada catatan tensi</h2>
-              <p>Catat hasil pengukuran untuk mulai melihat grafik dan riwayat Anda.</p>
-              <button type="button" className="button button-primary" onClick={onAdd}>Catat tensi</button>
-            </section>
           )}
         </>
       )}
@@ -1444,7 +1462,7 @@ function StatCard({ title, value, unit, color }: { title: string; value: string;
 }
 
 function EducationScreen({ medications, onOpenMeds }: { medications: Medication[]; onOpenMeds: () => void }) {
-  const [tab, setTab] = useState<'groups' | 'interactions'>('groups')
+  const [tab, setTab] = useState<'hypertension' | 'groups' | 'interactions'>('hypertension')
   const [expanded, setExpanded] = useState(-1)
   const [selectedKeys, setSelectedKeys] = useState<string[]>([])
   const [showConsultationList, setShowConsultationList] = useState(false)
@@ -1475,11 +1493,14 @@ function EducationScreen({ medications, onOpenMeds }: { medications: Medication[
         </div>
       </section>
       <div className="segmented education-tabs" role="tablist" aria-label="Pilih materi edukasi">
+        <button type="button" role="tab" aria-selected={tab === 'hypertension'} className={tab === 'hypertension' ? 'segment-selected' : ''} onClick={() => setTab('hypertension')}>Hipertensi</button>
         <button type="button" role="tab" aria-selected={tab === 'groups'} className={tab === 'groups' ? 'segment-selected' : ''} onClick={() => setTab('groups')}>Golongan obat</button>
-        <button type="button" role="tab" aria-selected={tab === 'interactions'} className={tab === 'interactions' ? 'segment-selected' : ''} onClick={() => setTab('interactions')}>Cek interaksi</button>
+        <button type="button" role="tab" aria-selected={tab === 'interactions'} className={tab === 'interactions' ? 'segment-selected' : ''} onClick={() => setTab('interactions')}>Interaksi</button>
       </div>
 
-      {tab === 'groups' ? (
+      {tab === 'hypertension' ? (
+        <HypertensionEducation />
+      ) : tab === 'groups' ? (
         <section id="education-groups-panel" className="education-content" role="tabpanel">
           {groups.length ? (
             <>
@@ -1496,6 +1517,7 @@ function EducationScreen({ medications, onOpenMeds }: { medications: Medication[
                     </button>
                     {expanded === index && (
                       <div className="info-fields">
+                        <InfoField title="Kegunaan" value={group.uses} />
                         <InfoField title="Cara kerja obat" value={group.function} />
                         <InfoField title="Efek samping umum" value={group.commonSideEffects} />
                         <InfoField title="Tips konsumsi tepat" value={group.howToTake} />
@@ -1583,6 +1605,43 @@ function EducationScreen({ medications, onOpenMeds }: { medications: Medication[
   )
 }
 
+function HypertensionEducation() {
+  const [expanded, setExpanded] = useState(0)
+  return (
+    <section className="education-content hypertension-content" aria-label="Edukasi hipertensi">
+      <section className="hypertension-intro card">
+        <span className="hypertension-eyebrow">Kenali kondisi Anda</span>
+        <h2>Memahami hipertensi</h2>
+        <p>{hypertensionInfo.introduction}</p>
+      </section>
+      <p className="education-groups-hint">Buka topik untuk membaca penjelasan dan langkah yang bisa dibicarakan saat kontrol.</p>
+      <div className="info-list">
+        {hypertensionInfo.topics.map((topic, index) => (
+          <section className="info-card card hypertension-topic" key={topic.title}>
+            <button
+              type="button"
+              className="info-toggle"
+              aria-expanded={expanded === index}
+              onClick={() => setExpanded(expanded === index ? -1 : index)}
+            >
+              <strong>{topic.title}</strong>
+              <span className="info-toggle-indicator" aria-hidden="true">{expanded === index ? '−' : '+'}</span>
+            </button>
+            {expanded === index && <p className="hypertension-topic-body">{topic.body}</p>}
+          </section>
+        ))}
+      </div>
+      <section className="hypertension-sources card">
+        <h3>Sumber bacaan</h3>
+        {hypertensionInfo.sources.map((source) => (
+          <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.label}</a>
+        ))}
+        <p>{hypertensionInfo.notice}</p>
+      </section>
+    </section>
+  )
+}
+
 function InfoField({ title, value }: { title: string; value: string }) {
   return <div><h3>{title}</h3><p>{value}</p></div>
 }
@@ -1600,6 +1659,7 @@ function ProfileScreen({ profile, authenticated, onLogin, onLogout, remindersEna
   onDelete: () => void
 }) {
   const [name, setName] = useState(profile?.name ?? '')
+  const [whatsapp, setWhatsapp] = useState(profile?.whatsapp ?? '')
   const [birthYear, setBirthYear] = useState(profile?.birthYear ? String(profile.birthYear) : '')
   const [gender, setGender] = useState(profile?.gender ?? '')
   const [message, setMessage] = useState('')
@@ -1613,6 +1673,7 @@ function ProfileScreen({ profile, authenticated, onLogin, onLogout, remindersEna
         method: 'PATCH',
         body: JSON.stringify({
           name: name.trim(),
+          ...(whatsapp.trim() ? { whatsapp: whatsapp.trim() } : {}),
           ...(birthYear ? { birthYear: Number(birthYear) } : {}),
           ...(gender ? { gender } : {}),
         }),
@@ -1621,6 +1682,7 @@ function ProfileScreen({ profile, authenticated, onLogin, onLogout, remindersEna
         ...(profile ?? {}),
         ...(isRecord(updatedProfile) ? updatedProfile : {}),
         name: name.trim(),
+        ...(whatsapp.trim() ? { whatsapp: whatsapp.trim() } : {}),
         ...(birthYear ? { birthYear: Number(birthYear) } : {}),
         ...(gender ? { gender } : {}),
       })
@@ -1643,6 +1705,7 @@ function ProfileScreen({ profile, authenticated, onLogin, onLogout, remindersEna
           <form className="form-stack profile-form card" onSubmit={(event) => void save(event)}>
             <h2>Data dasar</h2>
             <label className="field-label">Nama<input required value={name} onChange={(event) => setName(event.target.value)} /></label>
+            <label className="field-label">Nomor WhatsApp (opsional untuk akun lama)<input type="tel" inputMode="tel" autoComplete="tel" value={whatsapp} onChange={(event) => setWhatsapp(event.target.value)} placeholder="08xx atau +62..." /></label>
             <label className="field-label">Tahun lahir (opsional)<input type="number" min="1900" max={currentYear} value={birthYear} onChange={(event) => setBirthYear(event.target.value)} placeholder="Tahun" /></label>
             <label className="field-label">Jenis kelamin (opsional)<input value={gender} onChange={(event) => setGender(event.target.value)} placeholder="Opsional" /></label>
             <button className="button button-dark" disabled={saving}>{saving ? 'Menyimpan…' : 'Simpan profil'}</button>

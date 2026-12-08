@@ -1,0 +1,40 @@
+{
+  "introduction": "Tekanan darah adalah kekuatan aliran darah pada dinding pembuluh. Hipertensi biasanya tidak terasa, jadi pengukuran dan penilaian tenaga kesehatan penting untuk mengetahuinya.",
+  "topics": [
+    {
+      "title": "Apa itu hipertensi?",
+      "body": "WHO mendefinisikan hipertensi pada orang dewasa sebagai tekanan darah 140/90 mmHg atau lebih. Diagnosis umumnya memerlukan hasil tinggi pada pengukuran di dua hari berbeda. Satu hasil pengukuran saja belum cukup untuk memastikan diagnosis; tenaga kesehatan menilai hasil dan kondisi Anda."
+    },
+    {
+      "title": "Penyebab dan proses terjadinya",
+      "body": "Pada banyak orang, hipertensi berkembang dari gabungan faktor dan tidak memiliki satu penyebab tunggal. Sebagian kasus berkaitan dengan kondisi lain, misalnya gangguan ginjal atau hormon, maupun obat tertentu. Tekanan yang terus tinggi membuat jantung bekerja lebih keras dan dapat merusak pembuluh darah serta organ seperti jantung, otak, dan ginjal."
+    },
+    {
+      "title": "Tanda dan gejala",
+      "body": "Kebanyakan orang dengan hipertensi tidak merasakan gejala. Sakit kepala atau pusing saja tidak dapat memastikan seseorang mengalami hipertensi; ukur tekanan darah dan konsultasikan hasilnya. Tekanan sangat tinggi yang disertai nyeri dada, sesak, kebingungan, atau perubahan penglihatan perlu pertolongan medis segera."
+    },
+    {
+      "title": "Siapa yang berisiko?",
+      "body": "Risiko meningkat seiring usia dan riwayat keluarga. Faktor lain meliputi konsumsi garam berlebih, pola makan kurang sehat, kurang aktivitas fisik, berat badan berlebih, tembakau, alkohol berlebih, diabetes, penyakit ginjal, serta paparan polusi udara. Orang tanpa faktor risiko pun tetap dapat mengalami hipertensi."
+    },
+    {
+      "title": "Cara mencegah dan mengendalikan",
+      "body": "Pilih pola makan dengan lebih banyak sayur dan buah serta batasi garam; WHO menyarankan asupan natrium kurang dari 2.000 mg per hari untuk orang dewasa. Bergerak aktif secara teratur, jaga berat badan yang sehat, hindari tembakau, batasi alkohol, periksa tekanan darah, dan ikuti kontrol. Sesuaikan aktivitas dan perubahan pola hidup dengan kondisi Anda bersama tenaga kesehatan."
+    },
+    {
+      "title": "Penanganan dan pengobatan",
+      "body": "Penanganan dapat mencakup perubahan gaya hidup dan, bila dinilai perlu, obat antihipertensi. Pilihan obat, sasaran tekanan darah, dan pemantauan disesuaikan tenaga kesehatan dengan hasil pemeriksaan serta kondisi lain yang dimiliki. Minum obat sesuai resep; jangan mengurangi, mengganti, atau menghentikannya sendiri. Lihat tab Golongan obat untuk gambaran beberapa jenis obat."
+    }
+  ],
+  "sources": [
+    {
+      "label": "WHO — Hypertension",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+    },
+    {
+      "label": "WHO — Guideline for the pharmacological treatment of hypertension in adults",
+      "url": "https://www.who.int/publications/i/item/9789240033986"
+    }
+  ],
+  "notice": "Materi edukasi umum, bukan diagnosis atau pengganti konsultasi. Ambang dan sasaran dapat berbeda menurut pedoman, usia, kehamilan, serta kondisi kesehatan. Ikuti arahan dokter atau tenaga kesehatan."
+}

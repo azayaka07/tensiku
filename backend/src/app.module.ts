@@ -8,6 +8,7 @@ import { HomeModule } from './home/home.module.js';
 import { MedicationsModule } from './medications/medications.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { PrismaRequestCleanupInterceptor } from './prisma/prisma-request-cleanup.interceptor.js';
+import { TreatmentVisitsModule } from './treatment-visits/treatment-visits.module.js';
 
 const cloudflareWorker = process.env.CLOUDFLARE_WORKER === 'true';
 
@@ -41,6 +42,7 @@ const cloudflareWorker = process.env.CLOUDFLARE_WORKER === 'true';
     AuthModule,
     BloodPressureModule,
     MedicationsModule,
+    TreatmentVisitsModule,
     HomeModule,
   ],
   providers: [

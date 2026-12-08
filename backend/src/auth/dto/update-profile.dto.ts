@@ -2,6 +2,7 @@ import {
   IsInt,
   IsOptional,
   IsString,
+  Matches,
   Max,
   Min,
   MinLength,
@@ -12,6 +13,11 @@ export class UpdateProfileDto {
   @IsString()
   @MinLength(1)
   name?: string;
+
+  @IsOptional()
+  @IsString()
+  @Matches(/^[0-9+()\-\s]{8,24}$/)
+  whatsapp?: string;
 
   @IsOptional()
   @IsInt()
